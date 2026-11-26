@@ -82,7 +82,7 @@ export const TITLES = [
   T('Operations Executive', ['operations manager', 'operations associate', 'operations analyst', 'process associate', 'process executive'], ['Back Office Executive', 'Process Associate']),
   T('Back Office Executive', ['back office', 'data entry operator', 'data entry executive', 'computer operator', 'content moderator'], ['Operations Executive', 'Data Entry Operator']),
   T('Supply Chain Executive', ['supply chain analyst', 'supply chain manager', 'logistics executive', 'logistics coordinator', 'logistics manager', 'warehouse executive', 'inventory executive', 'store keeper', 'storekeeper', 'warehouse manager'], ['Logistics Executive', 'Procurement Executive']),
-  T('Procurement Executive', ['purchase executive', 'purchase officer', 'purchase manager', 'procurement officer', 'procurement manager', 'buyer', 'sourcing executive'], ['Supply Chain Executive', 'Vendor Manager']),
+  T('Procurement Executive', ['purchase executive', 'purchase officer', 'purchase manager', 'procurement officer', 'procurement manager', 'sourcing executive'], ['Supply Chain Executive', 'Vendor Manager']),
   T('Admin Executive', ['administration executive', 'office administrator', 'office assistant', 'admin assistant', 'office coordinator', 'office manager', 'facility executive'], ['Front Office Executive', 'Executive Assistant']),
   T('Front Office Executive', ['receptionist', 'front desk executive', 'front office assistant', 'guest relations executive', 'guest service associate'], ['Admin Executive', 'Receptionist']),
   T('Executive Assistant', ['personal assistant', 'executive secretary', 'secretary to director'], ['Admin Executive']),
@@ -138,22 +138,26 @@ export const SKILLS = [
   ['Spark', '/\\b(?:apache\\s+|py)?spark\\b/'], ['Hadoop', 'hadoop'], ['Airflow', 'airflow'], ['Snowflake', 'snowflake'], ['Databricks', 'databricks'], ['ETL', '/\\betl\\b/'],
   ['React', '/\\breact\\.?js\\b|\\breactjs\\b|\\breact\\b(?!\\s*native)(?=\\s*(?:[,|•·;\\/)&+.]|$|developer|hooks|redux|front|application|apps?\\b|components?|router|query|(?:and|with)\\s+(?:redux|node|next|typescript|javascript|tailwind|angular|vue|express)))/'], ['React Native', '/react[\\s-]*native/'], ['Angular', '/\\bangular(?:js)?\\b/'], ['Vue', '/\\bvue(?:\\.?js)?\\b/'], ['Next.js', '/\\bnext\\.?js\\b/'], ['Node.js', '/\\bnode\\.?js\\b|\\bnodejs\\b|\\bnode\\b(?=\\s*(?:[,|•·;\\/)&+]|$|developer|backend|(?:and|with)\\s+(?:express|mongo|react|sql|mysql|postgres)))/'], ['Express', '/\\bexpress(?:\\.?js)?\\b(?!\\s*(?:delivery|interest|entry))/'],
   ['Django', 'django'], ['Flask', '/\\bflask\\b/'], ['Spring Boot', '/spring[\\s-]*boot/'], ['.NET', '/(?:^|[^a-z0-9])(?:asp)?\\.net\\b|\\bdot\\s*net\\b/'], ['HTML', '/\\bhtml5?\\b/'], ['CSS', '/\\bcss3?\\b/'], ['Tailwind', 'tailwind'], ['Bootstrap', '/\\bbootstrap\\b/'],
-  ['WordPress', 'wordpress'], ['Shopify', 'shopify'], ['REST APIs', '/\\brest(?:ful)?\\s*apis?\\b/'], ['GraphQL', 'graphql'], ['Microservices', 'microservices'], ['Git', '/\\bgit(?:hub|lab)?\\b/'], ['Docker', 'docker'], ['Kubernetes', '/kubernetes|\\bk8s\\b/'],
+  ['WordPress', 'wordpress'], ['Shopify', 'shopify'], ['REST APIs', '/\\brest(?:ful)?\\s*apis?\\b/'], ['GraphQL', 'graphql'], ['Microservices', 'microservices'], ['Git', '/\\bgit\\b|\\bgitlab\\b|\\bgithub\\s*(?:actions|copilot)\\b|\\bgit\\s*\\/\\s*github\\b/'], ['Docker', 'docker'], ['Kubernetes', '/kubernetes|\\bk8s\\b/'],
   ['Jenkins', 'jenkins'], ['CI/CD', '/\\bci\\s*\\/\\s*cd\\b/'], ['Terraform', 'terraform'], ['AWS', '/\\baws\\b|amazon web services/'], ['Azure', '/\\bazure\\b/'], ['Google Cloud', '/\\bgcp\\b|google cloud/'], ['Linux', '/\\blinux\\b|\\bubuntu\\b/'], ['Shell scripting', '/shell\\s*scripting|\\bbash\\b/'],
   ['Networking', '/\\bccna\\b|\\bccnp\\b|\\btcp\\s*\\/?\\s*ip\\b|\\brouting\\b/'], ['Active Directory', '/active\\s*directory/'], ['ServiceNow', 'servicenow'], ['ITIL', '/\\bitil\\b/'], ['Jira', '/\\bjira\\b/'], ['Agile', '/\\bagile\\b|\\bscrum\\b/'],
   ['Selenium', 'selenium'], ['Cypress', '/\\bcypress\\b/'], ['Playwright', 'playwright'], ['JMeter', 'jmeter'], ['Postman', 'postman'], ['Appium', 'appium'], ['Manual testing', '/manual\\s*testing/'], ['API testing', '/api\\s*testing/'],
-  ['Android', '/\\bandroid\\b/'], ['iOS', '/\\bios\\b/'], ['Flutter', 'flutter'], ['Unity', '/\\bunity\\s*(?:3d|engine)?\\b(?=.*(?:game|c#|3d|engine))|\\bunity3d\\b/'], ['Salesforce', 'salesforce'], ['SAP', '/\\bsap\\b/'],
+  ['Android', '/\\bandroid\\b(?=\\s*(?:[,|•·;\\/)]|$|studio|sdk|apps?\\b|application|development|developer|jetpack))/'], ['iOS', '/\\bios\\b/'], ['Flutter', 'flutter'], ['Unity', '/\\bunity\\s*(?:3d|engine)?\\b(?=.*(?:game|c#|3d|engine))|\\bunity3d\\b/'], ['Salesforce', 'salesforce'], ['SAP', '/\\bsap\\b/'],
   ['Figma', 'figma'], ['Adobe XD', '/adobe\\s*xd/'], ['Photoshop', 'photoshop'], ['Illustrator', '/\\billustrator\\b/'], ['InDesign', 'indesign'], ['CorelDRAW', '/corel\\s*draw/'], ['Canva', '/\\bcanva\\b/'],
   ['Premiere Pro', '/premiere\\s*pro|adobe premiere/'], ['After Effects', '/after\\s*effects/'], ['Final Cut Pro', '/final\\s*cut/'], ['DaVinci Resolve', '/davinci/'], ['Blender', '/\\bblender\\b/'], ['3ds Max', '/3ds\\s*max/'], ['SketchUp', '/sketch\\s*up/'], ['V-Ray', '/\\bv[\\s-]*ray\\b/'],
   ['AutoCAD', '/auto\\s*cad/'], ['Revit', '/\\brevit\\b/'], ['STAAD Pro', '/staad/'], ['ETABS', '/\\betabs\\b/'], ['SolidWorks', '/solid\\s*works/'], ['CATIA', '/\\bcatia\\b/'], ['Creo', '/\\bcreo\\b|pro[\\s\\/-]*e\\b/'], ['Siemens NX', '/\\bunigraphics\\b|\\bnx\\s*(?:cad|\\d+)\\b|siemens\\s*nx/'],
-  ['ANSYS', '/\\bansys\\b/'], ['MATLAB', 'matlab'], ['PLC', '/\\bplc\\b/'], ['SCADA', '/\\bscada\\b/'], ['Embedded C', '/embedded\\s*c\\b/'], ['Verilog', '/verilog|\\bvhdl\\b/'], ['GD&T', '/gd\\s*&\\s*t/'], ['Six Sigma', '/six\\s*sigma/'], ['Lean', '/\\blean\\s*(?:manufacturing|six|principles)/'], ['Kaizen', 'kaizen'],
+  ['ANSYS', '/\\bansys\\b/'], ['MATLAB', 'matlab'], ['PLC', '/\\bplc\\b/'], ['SCADA', '/\\bscada\\b/'], ['Embedded C', '/embedded\\s*c\\b/'], ['Verilog', '/verilog|\\bvhdl\\b/'], ['GD&T', '/\\bgd\\s*(?:&|and)\\s*t\\b/'], ['Six Sigma', '/six\\s*sigma/'], ['Lean', '/\\blean\\s*(?:manufacturing|six|principles)/'], ['Kaizen', 'kaizen'],
   ['Primavera', 'primavera'], ['MS Project', '/ms\\s*project|microsoft\\s*project/'], ['MS Office', '/ms[\\s-]*office|microsoft\\s*office/'],
   ['SEO', '/\\bseo\\b/'], ['Google Ads', '/google\\s*ads|adwords/'], ['Meta Ads', '/meta\\s*ads|facebook\\s*ads|instagram\\s*ads/'], ['Google Analytics', '/google\\s*analytics|\\bga4\\b/'], ['Social media marketing', '/social\\s*media\\s*(?:marketing|management)/'], ['Email marketing', '/e-?mail\\s*marketing|mailchimp/'],
   ['Content writing', '/content\\s*writing/'], ['Copywriting', 'copywriting'], ['HubSpot', 'hubspot'], ['Zoho', '/\\bzoho\\b/'], ['CRM', '/\\bcrm\\b/'],
-  ['Tally', '/\\btally\\b/'], ['GST', '/\\bgst\\b/'], ['TDS', '/\\btds\\b/'], ['Income tax', '/income\\s*tax|\\bitr\\b/'], ['Accounts payable', '/accounts?\\s*payable/'], ['Accounts receivable', '/accounts?\\s*receivable/'], ['Bank reconciliation', '/bank\\s*reconcil/'],
-  ['Financial modelling', '/financial\\s*model/'], ['Valuation', '/\\bvaluations?\\b/'], ['Ind AS', '/\\bind\\s*as\\b|\\bifrs\\b/'], ['Auditing', '/\\baudit(?:ing)?\\b/'], ['Payroll', '/\\bpayroll\\b/'],
+  ['Tally', '/\\btally\\b/'], ['GST', '/\\bgst\\b/'], ['TDS', '/\\btds\\b/'], ['Income tax', '/income\\s*tax|\\bitr\\b/'], ['Accounts payable', '/accounts?\\s*payable/'], ['Accounts receivable', '/accounts?\\s*(?:payable\\s*(?:and|&)\\s*)?receivable/'], ['Bank reconciliation', '/bank\\s*reconcil/'],
+  ['Financial modelling', '/financial\\s*model/'], ['Valuation', '/\\bvaluations?\\b/'], ['Ind AS', '/\\bind\\s*as\\b|\\bifrs\\b/'], ['Auditing', '/\\bauditing\\b|\\b(?:internal|statutory|tax|financial|gst|stock)\\s+audits?\\b|\\baudit\\s+(?:planning|reports?|procedures|assistant|executive)\\b/'], ['Payroll', '/\\bpayroll\\b/'],
   ['Recruitment', '/\\brecruitment\\b|(?:candidate|talent|profile)\\s*sourcing|talent\\s*acquisition/'], ['Onboarding', '/\\bonboarding\\b/'], ['Lead generation', '/lead\\s*generation/'], ['Cold calling', '/cold\\s*calling/'], ['B2B sales', '/b2b\\s*sales/'],
   ['Inventory management', '/inventory\\s*(?:management|control)/'], ['Procurement', '/\\bprocurement\\b/'], ['Vendor management', '/vendor\\s*management/'], ['Logistics', '/\\blogistics\\b/'], ['Data entry', '/data\\s*entry/'], ['Typing', '/typing\\s*speed|\\bwpm\\b/'],
+  ['Critical care', '/critical\\s*care|\\bicu\\b|intensive\\s*care/'], ['ACLS', '/\\bacls\\b|advanced cardiac life support/'], ['BLS', '/\\bbls\\b|basic life support/'], ['Patient care', '/patient\\s*care|ward\\s*care/'],
+  ['IV cannulation', '/cannulation|\\biv\\s*(?:therapy|line)/'], ['Infection control', '/infection\\s*control/'], ['Wound care', '/wound\\s*(?:care|dressing)/'],
+  ['Site execution', '/site\\s*(?:execution|supervision)/'], ['BOQ', '/\\bboq\\b|bill of quantities/'], ['Quantity surveying', '/quantity\\s*survey/'], ['Estimation', '/estimation\\s*(?:and|&)\\s*costing|\\bcost\\s*estimation\\b/'], ['RCC', '/\\brcc\\b/'],
+  ['HRMS', '/\\bhrms\\b|\\bhris\\b/'], ['Employee relations', '/employee\\s*relations|grievance\\s*handling/'],
   ['Pharmacovigilance', 'pharmacovigilance'], ['GMP', '/\\bgmp\\b/'], ['HPLC', '/\\bhplc\\b/'], ['ICD-10', '/icd[\\s-]*10/'],
 ];
 
@@ -189,6 +193,15 @@ export const CITIES = [
   C('Bhubaneswar', [], 'Bhubaneswar, Odisha, India', 'bhubaneswar'), C('Patna', [], 'Patna, Bihar, India', 'patna'), C('Ranchi', [], 'Ranchi, Jharkhand, India', 'ranchi'),
   C('Guwahati', [], 'Guwahati, Assam, India', 'guwahati'), C('Dehradun', [], 'Dehradun, Uttarakhand, India', 'dehradun'), C('Ludhiana', [], 'Ludhiana, Punjab, India', 'ludhiana'),
   C('Kanpur', [], 'Kanpur, Uttar Pradesh, India', 'kanpur'), C('Raipur', [], 'Raipur, Chhattisgarh, India', 'raipur'), C('Goa', ['panaji', 'margao', 'vasco'], 'Goa, India', 'goa'),
+  C('Jamshedpur', [], 'Jamshedpur, Jharkhand, India', 'jamshedpur'), C('Dhanbad', [], 'Dhanbad, Jharkhand, India', 'dhanbad'), C('Jodhpur', [], 'Jodhpur, Rajasthan, India', 'jodhpur'),
+  C('Udaipur', [], 'Udaipur, Rajasthan, India', 'udaipur'), C('Ajmer', [], 'Ajmer, Rajasthan, India', 'ajmer'), C('Agra', [], 'Agra, Uttar Pradesh, India', 'agra'), C('Meerut', [], 'Meerut, Uttar Pradesh, India', 'meerut'),
+  C('Prayagraj', ['allahabad'], 'Prayagraj, Uttar Pradesh, India', 'prayagraj'), C('Varanasi', ['banaras'], 'Varanasi, Uttar Pradesh, India', 'varanasi'), C('Gwalior', [], 'Gwalior, Madhya Pradesh, India', 'gwalior'),
+  C('Jabalpur', [], 'Jabalpur, Madhya Pradesh, India', 'jabalpur'), C('Amritsar', [], 'Amritsar, Punjab, India', 'amritsar'), C('Jalandhar', [], 'Jalandhar, Punjab, India', 'jalandhar'),
+  C('Jammu', [], 'Jammu, India', 'jammu'), C('Siliguri', [], 'Siliguri, West Bengal, India', 'siliguri'), C('Durgapur', [], 'Durgapur, West Bengal, India', 'durgapur'), C('Cuttack', [], 'Cuttack, Odisha, India', 'cuttack'),
+  C('Tiruchirappalli', ['trichy'], 'Tiruchirappalli, Tamil Nadu, India', 'tiruchirappalli'), C('Tirupati', [], 'Tirupati, Andhra Pradesh, India', 'tirupati'), C('Guntur', [], 'Guntur, Andhra Pradesh, India', 'guntur'),
+  C('Warangal', [], 'Warangal, Telangana, India', 'warangal'), C('Hubballi', ['hubli', 'dharwad'], 'Hubballi, Karnataka, India', 'hubli'), C('Belagavi', ['belgaum'], 'Belagavi, Karnataka, India', 'belgaum'),
+  C('Kolhapur', [], 'Kolhapur, Maharashtra, India', 'kolhapur'), C('Solapur', [], 'Solapur, Maharashtra, India', 'solapur'), C('Thrissur', [], 'Thrissur, Kerala, India', 'thrissur'),
+  C('Kozhikode', ['calicut'], 'Kozhikode, Kerala, India', 'kozhikode'), C('Puducherry', ['pondicherry'], 'Puducherry, India', 'puducherry'),
 ];
 
 // ---------- helpers
@@ -204,17 +217,32 @@ const SKILL_RES = SKILLS.map(([name, pat]) => ({ name, re: skillRe(pat) }));
 const CITY_RES = CITIES.map(c => ({ c, res: c.words.map(phraseRe) }));
 export const byTitle = name => TITLES.find(t => t.title.toLowerCase() === String(name).toLowerCase());
 
+export function splitColumns(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n'), parts = lines.map(l => l.split(/ {5,}|\t{2,}/).map(x => x.trim()).filter(Boolean));
+  const gapped = parts.map(p => p.length > 1), out = [], tail = [];
+  const dateish = t => /^(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,'\/-]*)?(?:19|20)\d{2}/i.test(t)   // starts with a date: it belongs to its line
+    || t.length < 60 && /(?:19|20)\d{2}|present|current|till/i.test(t) || t.length < 25 && /^[a-z .,]+,\s*(?:india|[a-z]+)$/i.test(t);
+  for (let i = 0; i < lines.length; ) {
+    if (!gapped[i]) { out.push(lines[i]); i++; continue; }
+    let j = i, quiet = 0; while (j + 1 < lines.length && (gapped[j + 1] || (quiet < 2 && lines[j + 1].trim() === '') || (quiet < 2 && !gapped[j + 1] && gapped.slice(j + 2, j + 4).some(Boolean)))) { j++; quiet = gapped[j] ? 0 : quiet + 1; }
+    const block = parts.slice(i, j + 1), rights = block.flatMap(p => p.slice(1)), column = rights.some(r => !dateish(r));
+    for (const p of block) { if (!p.length) { out.push(''); continue; } out.push(p[0]); if (column) tail.push(...p.slice(1)); else out.push(...p.slice(1)); }
+    i = j + 1;
+  }
+  return [...out, ...tail].join('\n');
+}
 export function normalise(text) {
-  return String(text || '').replace(/\r/g, '').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑‒–—―]/g, '-').replace(/[\u00a0\u2000-\u200b\u202f\u205f\u3000\ufeff]/g, ' ')
+  return String(text || '').replace(/\r/g, '').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑‒–—―]/g, '-').replace(/\p{Extended_Pictographic}|\ufe0f/gu, ' ').replace(/[\u00a0\u2000-\u200b\u202f\u205f\u3000\ufeff]/g, ' ')
     .split('\n').map(l => l.replace(/[ \t]+/g, ' ').trim()).join('\n');
 }
 
 // ---------- sections: which heading each line sits under
-const HW = '(?:work experience|professional experience|job experience|employment details|experience details|work profile|professional journey|organi[sz]ational experience|educational background|education details|academic background|academic profile|it skills|computer skills|technical proficiency|core competencies|competencies|areas of expertise|expertise|career summary|professional profile|relevant experience|industry experience|experience|experiences|employment history|employment|work history|career history|internships?|education|educational qualifications?|academic qualifications?|academic details|academics?|qualifications?|technical skills|key skills|core skills|skills|skill set|projects?|academic projects|key projects|certifications?|certificates|courses|achievements|awards|languages|hobbies|interests|personal details|personal information|personal profile|declaration|summary|profile|profile summary|professional summary|career objective|objective|about me|extra[\\s-]?curricular(?: activities)?|activities|publications|references|trainings?|strengths|contact|contact details|tools|software skills)';
-const HEAD = new RegExp(`^(?:\\d{1,2}[.)]\\s*)?[^a-z0-9]{0,3}${HW}(?:\\s*(?:&|and|/|,)\\s*${HW})?\\s*(?:\\([^)]{0,24}\\))?\\s*[:|-]?\\s*$`);
+const HW = '(?:relevant work experience|professional work experience|work experiences|relevant experiences|internship experience|teaching experience|research experience|positions? of responsibility|por|extra[\\s-]?curriculars?(?: activities)?|co[\\s-]?curriculars?(?: activities)?|b\\.?\\s?tech thesis|thesis|seminars?|research|leadership|volunteering|volunteer experience|honou?rs|honou?rs and awards|related coursework|relevant coursework|coursework|areas of interest|social engagements|patents|work experience|professional experience|job experience|employment details|experience details|work profile|professional journey|organi[sz]ational experience|educational background|education details|academic background|academic profile|it skills|computer skills|technical proficiency|core competencies|competencies|areas of expertise|expertise|career summary|professional profile|relevant experience|industry experience|experience|experiences|employment history|employment|work history|career history|internships?|education|educational qualifications?|academic qualifications?|academic details|academics?|qualifications?|technical skills|key skills|core skills|skills|skill set|projects?|academic projects|key projects|certifications?|certificates|courses|achievements|awards|languages|hobbies|interests|personal details|personal information|personal profile|declaration|summary|profile|profile summary|professional summary|career objective|objective|about me|extra[\\s-]?curricular(?: activities)?|activities|publications|references|trainings?|strengths|contact|contact details|tools|software skills)';
+const HEAD = new RegExp(`^(?:\\d{1,2}[.)]\\s*)?[^a-z0-9]{0,6}${HW}(?:\\s*(?:&|and|/|,)\\s*${HW})?\\s*(?:\\([^)]{0,24}\\))?\\s*[:|-]?\\s*$`);
 function sectionOf(h) {
+  if (/intern/.test(h) && !/work|professional|employment|job/.test(h)) return 'intern';   // "Internship Experience"
+  if (/research|thesis|seminar/.test(h)) return 'projects';
   if (/experience|employment|work history|career history|work profile|professional journey/.test(h)) return 'exp';   // "Experience & Internships": each internship entry is skipped on its own
-  if (/intern/.test(h)) return 'intern';
   if (/education|academic|qualification/.test(h)) return 'edu';
   if (/skill|tools|competenc|expertise|proficien/.test(h)) return 'skills';
   if (/project/.test(h)) return 'projects';
@@ -262,18 +290,19 @@ export function findSkills(lines, secs) {
     const low = l.toLowerCase(), w = secs[i] === 'skills' ? 3 : secs[i] === 'exp' || secs[i] === 'projects' ? 2 : 1;
     for (const { name, re } of SKILL_RES) {
       re.lastIndex = 0; const m = re.exec(low);
-      if (m) { const f = found.get(name) || { name, score: 0, first: i * 1e4 + m.index }; f.score += w; found.set(name, f); }
+      if (m) { const f = found.get(name) || { name, score: 0, first: i * 1e4 + m.index, basic: /^\s*\(?\s*(?:basics?|beginner)\b/.test(low.slice(m.index + m[0].length)) }; f.score += w; found.set(name, f); }
     }
   });
   // a framework already names its language: keep both, but don't let "Java" come from "JavaScript" (handled in the pattern)
   if (found.has('React Native')) { const r = found.get('React'); if (r && r.score <= found.get('React Native').score) found.delete('React'); }
-  return [...found.values()].sort((a, b) => b.score - a.score || a.first - b.first).map(f => f.name);
+  const out = [...found.values()].sort((a, b) => b.score - a.score || a.first - b.first);
+  const names = out.map(f => f.name); names.basic = new Set(out.filter(f => f.basic).map(f => f.name)); return names;
 }
 
 // ---------- years worked, from the date ranges under the experience heading
 const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-const DATE_TOKEN = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?[\s,'-]*((?:19|20)\d{2}|'\d{2})\b|\b(\d{1,2})\s*[\/.-]\s*((?:19|20)\d{2})\b|\b((?:19|20)\d{2})\b|\b(present|current(?:ly)?|now|today|ongoing|date)\b/g;
-const SEP = /^\s*(?:(?:-|~|to|till|until)\s*){1,2}$/;
+const DATE_TOKEN = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?[\s,'\/-]*((?:19|20)\d{2}|'\d{2})(?![0-9])|\b(\d{1,2})\s*[\/.-]\s*((?:19|20)\d{2})(?![0-9])|\b((?:19|20)\d{2})(?![0-9])|\b(present|current(?:ly)?|now|today|ongoing|date)\b/g;
+const SEP = /^\s*(?:(?:-|~|,|to|till|until)\s*){1,2}$/;   // "Jun/2023, Present" (some templates put a comma between the two dates)
 function tokens(line) {
   const out = []; let m; DATE_TOKEN.lastIndex = 0;
   while ((m = DATE_TOKEN.exec(line))) {
@@ -304,8 +333,9 @@ export function rangesIn(line, now = new Date()) {
   return out;
 }
 const DEGREE = /\bb\.?\s?tech\b|\bb\.\s?e\.?(?=[\s,(]|$)|\bbe\s*[-(]?\s*(?:in\s+)?(?:computer|mechanical|civil|electrical|electronics|chemical|production|automobile|instrumentation|information)|bachelor|master'?s? (?:of|in)|\bm\.?\s?tech\b|\bmba\b|\bb\.?\s?com\b|\bm\.?\s?com\b|\bb\.?\s?sc\b|\bm\.?\s?sc\b|\bbca\b|\bmca\b|\bb\.\s?a\.?(?=[\s,(]|$)|\bba\s*\(?\s*hons?\b|\bdegree\b|\bdiploma\b|\bcgpa\b|\bgpa\b|percentage|\bhsc\b|\bssc\b|class (?:x|xii|10|12)\b|\b(?:10|12)th\b|\bpgdm\b|\bph\.?d\b/;
+const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15 };
 const SCHOOLING = /university|college|school|institute|academy|vidyalaya/;
-export function findYears(lines, secs, now = new Date()) {
+export function findYears(lines, secs, now = new Date(), gradYear = null) {
   const ivs = [], loose = []; let sawExp = false;
   // an entry is an internship if its own line, or the header lines just above it (back to the previous dated line), say so
   const internEntry = i => {
@@ -317,7 +347,8 @@ export function findYears(lines, secs, now = new Date()) {
     const low = l.toLowerCase();
     if (secs[i] === 'exp') {
       sawExp = true;
-      if (internEntry(i) || DEGREE.test(low)) return;
+      const above = [lines[i - 2], lines[i - 1]].filter(Boolean).join(' ').toLowerCase();
+      if (internEntry(i) || DEGREE.test(low) || DEG.some(([re]) => re.test(above) && !/\bintern|engineer|executive|manager|developer|analyst|nurse|teacher|officer|associate\b/.test(above))) return;
       ivs.push(...rangesIn(l, now));
     } else if (!['edu', 'intern', 'head', 'projects', 'skills'].includes(secs[i])) {   // no experience heading: keep dated lines that don't look like study
       const near = [lines[i - 2], lines[i - 1], l].join(' ').toLowerCase();
@@ -325,6 +356,7 @@ export function findYears(lines, secs, now = new Date()) {
     }
   });
   if (!sawExp && loose.length) ivs.push(...loose);
+  if (gradYear) { const g = gradYear * 12 + 6; for (let k = ivs.length - 1; k >= 0; k--) if (ivs[k][0] < g && ivs[k][1] <= g) ivs.splice(k, 1); }   // a lab or part-time job finished before the degree
   let months = 0;
   if (ivs.length) {   // overlapping jobs count once
     ivs.sort((a, b) => a[0] - b[0]); let [s, e] = ivs[0];
@@ -336,7 +368,8 @@ export function findYears(lines, secs, now = new Date()) {
   for (let i = 0; i < Math.min(lines.length, 30); i++) {
     const low = lines[i].toLowerCase(), m2 = low.match(/\b(?:total\s+|work\s+)?experience\s*[:\-]\s*(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)/);
     if (m2) { said = parseFloat(m2[1]); break; }
-    const m = low.match(/(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)(?:\s*(?:and|&)\s*\d{1,2}\s*months?)?\s*(?:of\s*)?(?:(?:total|overall|work|professional|industry|hands[\s-]*on|relevant)\s*)?(?:experience|exp\b)/);
+    const w = low.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen)\b/g, x => String(NUMW[x]));
+    const m = w.match(/(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)(?:\s*(?:and|&)\s*\d{1,2}\s*months?)?\s*(?:of\s*)?(?:(?:total|overall|work|professional|industry|hands[\s-]*on|relevant)\s*)?(?:experience|exp\b)/) || w.match(/\bwith\s+(\d{1,2})\+?\s*years?\s+(?:of\s+)?(?:experience\s+)?(?:across|in|selling|developing|executing|working|as|at|of)\b/);
     if (m) { said = parseFloat(m[1]); break; }
   }
   const fresherWord = lines.some(l => /\bfresher\b|recent graduate|final[\s-]*year student|seeking (?:an? )?(?:entry|first)/i.test(l));
@@ -358,7 +391,7 @@ export function findCity(lines, secs) {
     for (const { c, res } of CITY_RES) if (res.some(re => { re.lastIndex = 0; return re.test(low); })) score.set(c.name, (score.get(c.name) || 0) + w);
   });
   const best = [...score].sort((a, b) => b[1] - a[1])[0];
-  return best && best[1] >= 1 ? best[0] : null;
+  return best && best[1] >= 0.3 ? best[0] : null;   // even a college town is a better start than all of India
 }
 
 // ---------- education: the highest degree, its subject and year
@@ -422,20 +455,29 @@ export function findEducation(lines, secs, now = new Date()) {
     if (hasEdu && secs[i] !== 'edu' && secs[i] !== 'top') return;   // with an education heading, degrees elsewhere are usually job text
     const low = l.toLowerCase(), d = DEG.find(([re]) => re.test(low));
     if (!d) return;
-    const hit = low.match(d[0])[0].trim(), shown = /^[a-z]{3,5}$/.test(hit) ? hit.toUpperCase() : d[1];   // "BMS" stays BMS, not the group name
+    const hit = low.match(d[0])[0].trim(), shown = /^[a-z]{3,5}$/.test(hit) ? hit.toUpperCase() : /^b\.?\s?e\b|^be\b/.test(hit) ? 'B.E.' : d[1];   // "BMS" stays BMS, not the group name
     const next = (lines[i + 1] || '').toLowerCase(), nextIsDeg = DEG.some(([re]) => re.test(next)), both = nextIsDeg ? low : low + ' ' + next;
-    const f = FIELD.find(([re]) => re.test(both));
-    const years = (both.match(/\b(?:19|20)\d{2}\b/g) || []).map(Number).filter(y => y <= now.getFullYear() + 6);
+    const prevL = (lines[i - 1] || '').toLowerCase(), prevOk = prevL && !DEG.some(([re]) => re.test(prevL)) && prevL.length < 60;
+    const f = FIELD.find(([re]) => re.test(both)) || (prevOk ? FIELD.find(([re]) => re.test(prevL)) : null);   // "Computer Science & Engineering" on the line above "B.Tech"
+    const yr = t => (t.match(/(?:19|20)\d{2}(?![0-9])/g) || []).map(Number).filter(y => y <= now.getFullYear() + 6);
+    // years and "studying" can sit a few short lines below (table cells: institute / CGPA / "2016-Present"), up to the next degree
+    let win = both;
+    for (let k = i + 2; k <= i + 3 && k < lines.length; k++) { const l2 = lines[k].toLowerCase(); if (DEG.some(([re]) => re.test(l2)) || l2.length > 45) break; win += ' ' + l2; }
+    let years = yr(both); if (!years.length) years = yr(win); const prev = (lines[i - 1] || '').toLowerCase();
+    if (!years.length && prev && !DEG.some(([re]) => re.test(prev))) years = yr(prev);
     const year = years.length ? Math.max(...years) : null;
-    const pursuing = (year != null && year > now.getFullYear()) || /pursuing|expected|ongoing|present|currently|final[\s-]*year|appearing/.test(both);
+    const pursuing = (year != null && year > now.getFullYear()) || /pursuing|expected|ongoing|present|\(current\)|currently|final[\s-]*year(?!\s+project)|appearing/.test(win);
     found.push({ degree: d[1], shown, level: d[2], field: f ? f[1] : null, fk: f ? f[2] : null, year, pursuing, i });
   });
   if (!found.length) return null;
   found.sort((a, b) => b.level - a.level || (b.year || 0) - (a.year || 0) || a.i - b.i);
-  const e = found[0];
+  const e = { ...found[0] };
+  if (!e.fk) { const o = found.find(x => x.fk); if (o) { e.fk = o.fk; e.field = o.field; } }
   // a B.Tech line can be followed by a CA: both kept, the higher shown
   const label = (e.shown || e.degree) + (e.field && !['B.Sc Nursing', 'B.Pharm', 'M.Pharm', 'BPT', 'LLB', 'LLM', 'CA', 'CS', 'B.Arch', 'Hotel Management', 'BMM'].includes(e.degree) ? ', ' + e.field : '');
-  return { ...e, label, all: found.map(x => x.degree) };
+  // when they finished their first degree: work that ended before that was done while studying
+  const firsts = found.filter(x => x.level >= 4 && x.level <= 5 && x.year && !x.pursuing).map(x => x.year);
+  return { ...e, label, all: found.map(x => x.degree), gradYear: firsts.length ? Math.min(...firsts) : null };
 }
 // jobs a fresh graduate of that degree usually applies for
 export function eduTitles(e) {
@@ -477,18 +519,28 @@ export function eduTitles(e) {
 
 // ---------- the whole read
 export function readResume(text, now = new Date()) {
-  const lines = normalise(text).split('\n').filter(Boolean), secs = lineSections(lines);
-  const titles = findTitles(lines, secs), skills = findSkills(lines, secs), exp = findYears(lines, secs, now), city = findCity(lines, secs), education = findEducation(lines, secs, now);
+  const lines = normalise(splitColumns(text)).split('\n').filter(Boolean), secs = lineSections(lines);
+  const titles = findTitles(lines, secs), skills = findSkills(lines, secs), education = findEducation(lines, secs, now), exp = findYears(lines, secs, now, education?.gradYear), city = findCity(lines, secs);
+  if (exp.years == null && education && (education.pursuing || (education.year && education.year >= now.getFullYear() - 1))) { exp.years = 0; exp.from = 'fresher'; }
+  // an engineering degree with no branch written, but programming skills: treat it as computer science
+  if (education && !education.fk && ['B.Tech', 'M.Tech', 'Diploma'].includes(education.degree) && skills.filter(s => ['Python', 'Java', 'C++', 'JavaScript', 'SQL', 'C#', 'React', 'Node.js'].includes(s)).length >= 2) education.fk = 'cs';
   const fromEdu = eduTitles(education), early = exp.years == null || exp.years <= 1;
   const top = titles[0]?.score || 0;
   let picked = titles.filter(t => t.score >= Math.max(3, top * 0.5)).slice(0, 2).map(t => t.title);
   if (!picked.length && titles[0] && titles[0].score >= 2) picked = [titles[0].title];
-  const fromSkills = [...new Set(skills.filter(s => s !== 'Excel').map(s => SKILL_TITLE[s]).filter(Boolean))];
+  const fromSkills = [...new Set(skills.filter(s => s !== 'Excel' && !skills.basic.has(s)).map(s => SKILL_TITLE[s]).filter(Boolean))];
   if (!picked.length && !fromSkills.length && !fromEdu.length && skills.includes('Excel')) fromSkills.push(SKILL_TITLE.Excel);   // Excel is on every resume: only a last guess
   // nothing written as a job title: what their skills point to, then what their degree usually leads to
-  if (!picked.length) picked = [...new Set([fromSkills[0], ...(early ? fromEdu : [])].filter(Boolean))].slice(0, 2);
+  const fromText = picked.length > 0;
+  if (fromText && top < 5 && fromEdu.length) {
+    const fam = new Set([...fromEdu, ...fromEdu.flatMap(t => byTitle(t)?.also || [])]);
+    if (!picked.some(t => fam.has(t) || (byTitle(t)?.also || []).some(a => fam.has(a)))) picked = [fromEdu[0], picked[0]];
+  }
+  if (!picked.length) picked = [...new Set(early ? [fromEdu[0], fromSkills[0]] : [fromSkills[0]])].filter(Boolean).slice(0, 2);
   if (!picked.length && fromEdu.length) picked = fromEdu.slice(0, 1);
-  const also = [...new Set([...(early ? fromEdu : []), ...picked.flatMap(p => byTitle(p)?.also || []), ...titles.slice(0, 5).map(t => t.title), ...fromSkills])].filter(t => !picked.includes(t)).slice(0, 8);
+  const near = [...picked, ...picked.flatMap(p => byTitle(p)?.also || [])], words = new Set(near.join(' ').toLowerCase().split(/\W+/).filter(w => w.length > 3));
+  const fits = t => !fromText || t.toLowerCase().split(/\W+/).some(w => words.has(w));   // a sales person's "Salesforce" is not a Salesforce Developer
+  const also = [...new Set([...(early ? fromEdu : []), ...near, ...titles.slice(0, 5).map(t => t.title), ...fromSkills.filter(fits)])].filter(t => !picked.includes(t)).slice(0, 8);
   // the skills to search on their own: specific ones first, the everyday ones only if nothing else
   const GENERIC = ['Excel', 'MS Office', 'Typing', 'Data entry', 'Canva', 'Git', 'Agile', 'Jira', 'CRM'];
   const searchSkills = [...skills.filter(s => !GENERIC.includes(s)), ...skills.filter(s => GENERIC.includes(s))].slice(0, 3);

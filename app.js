@@ -68,11 +68,16 @@ async function pdfCanvases(doc) {   // a scanned PDF: draw the pages so the phot
   }
   return out;
 }
-async function docxText(buf) { await loadScript(MAMMOTH); return (await window.mammoth.extractRawText({ arrayBuffer: buf })).value; }
+async function docxText(buf) {   // via HTML, so line breaks inside a paragraph stay line breaks
+  await loadScript(MAMMOTH);
+  const html = (await window.mammoth.convertToHtml({ arrayBuffer: buf })).value;
+  const doc = new DOMParser().parseFromString(html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h[1-6]|li|tr|td|th)>/gi, '$&\n'), 'text/html');   // inert: nothing in the file runs or loads
+  return doc.body.textContent;
+}
 const hasText = t => t && t.replace(/\s/g, '').length >= 80;
 const isImage = f => (f.type || '').startsWith('image/') || /\.(jpe?g|png|webp|heic|heif|bmp)$/i.test(f.name || '');
 
-let reading = false;
+let reading = false, lastText = '';
 async function readFiles(files) {
   files = [...files]; if (!files.length || reading) return;
   reading = true; showMsg(''); busy('Reading your CV…');
@@ -93,7 +98,7 @@ async function readFiles(files) {
     if (photos.length) { busy('Getting the photo ready…'); const cs = []; for (const f of photos) cs.push(await prepImage(f)); texts.push(await readCanvases(cs, progress)); }
     const text = texts.join('\n');
     if (!hasText(text)) throw new Error("Couldn't read the words. Take the photo straight on, in good light, with the whole page in view.");
-    show(readResume(text), true);
+    lastText = text; show(readResume(text), true);
   } catch (e) { showMsg(e.message || 'Could not read that file. Try a PDF or a clear photo.'); }
   finally { reading = false; busy(null); $('file').value = ''; $('cam').value = ''; }
 }
@@ -132,7 +137,8 @@ function render() {
   if (S.fromCV) {
     h += S.titles.length ? `<div class="chips">${S.titles.map((t, i) => `<button type="button" class="chip on role" data-i="${i}" aria-label="Remove ${esc(t)}">${esc(t)} <span class="x">×</span></button>`).join('')}</div>`
       : `<div class="warn" style="font-size:14px">Couldn't tell which job. Type it below.</div>`;
-    const edu = S.edu ? `${esc(S.edu.label)}${S.edu.year ? ` ${S.edu.pursuing ? '(finishing ' + S.edu.year + ')' : "'" + String(S.edu.year).slice(2)}` : S.edu.pursuing ? ' (studying)' : ''}` : '';
+    const thisYear = new Date().getFullYear(), ey = S.edu && S.edu.year;
+    const edu = S.edu ? `${esc(S.edu.label)}${S.edu.pursuing ? (ey > thisYear ? ` (finishing ${ey})` : ' (studying)') : ey ? " '" + String(ey).slice(2) : ''}` : '';
     h += `<div class="meta">${sel}<span>${S.city ? '📍 ' + esc(S.city) : '📍 All India'}</span>${edu ? `<b>🎓 ${edu}</b>` : ''}</div>`;
     if (S.years == null) h += `<div class="meta warn" style="margin-top:6px;font-size:12.5px">Couldn't find your work dates. Pick your experience.</div>`;
     if (S.skills.length) {   // the searched skills first; the rest behind "+ more"
@@ -216,6 +222,6 @@ $('placeList').innerHTML = ['Remote', ...CITIES.map(c => c.name)].map(n => `<opt
 function showMsg(m) { $('startMsg').textContent = m; $('startMsg').hidden = !m; }
 let tt; function toast(m) { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 2200); }
 
-window.JobFinder = { readFiles };   // for testing with sample files
+window.JobFinder = { readFiles, text: () => lastText };   // for testing with sample files (the text stays in this page)
 try { localStorage.removeItem('jobfinder.v1'); } catch (e) {}
 restore();
