@@ -10,7 +10,9 @@ function worker() {
   if (!workerP) workerP = (async () => {
     if (!window.Tesseract) await loadScript(TJS);
     const w = await window.Tesseract.createWorker('eng', 1, { logger: m => onProg && onProg(m) });
-    await w.setParameters({ tessedit_pageseg_mode: '3', preserve_interword_spaces: '1' });   // a full page: find the columns and blocks, keep the lines
+    // a full page: find the columns and blocks, keep the lines. Sauvola thresholding decides dark/light patch by patch,
+    // so a photo that's darker in one corner (room light, a shadow) or has coloured headings still reads
+    await w.setParameters({ tessedit_pageseg_mode: '3', preserve_interword_spaces: '1', thresholding_method: String(window.__ocrThreshold ?? 2) });
     return w;
   })().catch(e => { workerP = null; throw e; });
   return workerP;
@@ -47,9 +49,51 @@ export async function readCanvases(canvases, progress) {
     const label = canvases.length > 1 ? `Reading page ${i + 1} of ${canvases.length}` : 'Reading your CV';
     onProg = m => { if (m.status === 'recognizing text') progress?.(label, m.progress); };
     progress?.(label, 0);
-    const { data } = await w.recognize(canvases[i]);
-    out.push(data.text);
+    const { data } = await w.recognize(canvases[i], {}, { blocks: true, text: true });
+    out.push(layout(data, canvases[i].width) || data.text);
   }
   onProg = null;
   return out.join('\n');
+}
+
+// The reader sometimes puts two columns on one line ("Cabin Crew   Apr 2023 - Present   Bachelor of Arts").
+// Each word comes with its position, so split a line at wide gaps: the second column's text goes after the rest;
+// a date in the middle stays with its job; a date at the end goes with whichever column starts near it.
+const dateish = t => /^(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,'\/-]*)?(?:19|20)\d{2}/i.test(t)
+  || t.length < 60 && /(?:19|20)\d{2}|present|current|till/i.test(t) || t.length < 25 && /^[a-z .,]+,\s*(?:india|[a-z]+)$/i.test(t);
+const CONTACT = /@|\+?\d[\d\s-]{7,}\d|linkedin|github|www\.|https?:|example\.com/i;
+export function layout(data, W) {
+  const lines = (data.blocks || []).flatMap(b => (b.paragraphs || []).flatMap(p => p.lines || []));
+  if (!lines.length) return '';
+  const rows = lines.map(l => {
+    const segs = []; let cur = null, prevH = 0;
+    for (const w of (l.words || []).filter(w => w.text && w.text.trim())) {
+      const wh = Math.max(8, w.bbox.y1 - w.bbox.y0), h = Math.min(prevH || wh, wh);   // the smaller of the two words: a big heading next to small text mustn't hide the gap
+      const bullet = cur && segs.length === 0 && cur.t.length <= 2 && !/[a-z0-9]/i.test(cur.t);   // "•   Built…" is one piece
+      if (cur && !bullet && w.bbox.x0 - cur.x1 > Math.max(h * 1.6, W * 0.02)) { segs.push(cur); cur = null; }
+      if (!cur) cur = { x0: w.bbox.x0, x1: w.bbox.x1, t: w.text }; else { cur.t += ' ' + w.text; cur.x1 = w.bbox.x1; }
+      prevH = wh;
+    }
+    if (cur) segs.push(cur);
+    return segs;
+  });
+  const isText = x => !dateish(x.t) && !CONTACT.test(x.t);
+  const colNear = i => {   // where the second column starts around row i, if there is one
+    const win = rows.slice(Math.max(0, i - 8), i + 9), near = win.flatMap(r => r.slice(1)).filter(isText).map(x => x.x0).sort((a, b) => a - b);
+    return win.filter(r => r.slice(1).some(isText)).length >= 2 ? near[near.length >> 1] : null;
+  };
+  const out = [], tail = [];
+  rows.forEach((segs, i) => {
+    if (!segs.length) return;
+    const col0 = segs[0].x0 > W * 0.35 ? colNear(i) : null;
+    if (col0 != null && segs[0].x0 > col0 - W * 0.06) return tail.push(...segs.map(s => s.t));   // a whole line inside the second column
+    out.push(segs[0].t);
+    segs.slice(1).forEach((s, k) => {
+      if (!dateish(s.t)) return tail.push(s.t);
+      if (k < segs.length - 2) return out.push(s.t);   // a date with more text after it: it ends the left column's line
+      const col = colNear(i);   // a real second column runs down several lines and isn't the email or phone in the header
+      (col != null && s.x0 > col - W * 0.06 ? tail : out).push(s.t);
+    });
+  });
+  return [...out, ...tail].join('\n');
 }
