@@ -599,7 +599,8 @@ export function searchLinks({ title = '', skills = [], city = null, remote = fal
   if (y != null) nk.set('experience', String(Math.min(y, 30)));
   if (a.days) nk.set('jobAge', String(a.days));
   if (remote) nk.set('wfhType', '2');
-  out.push({ site: 'Naukri', key: 'nk', url: `https://www.naukri.com/${slug(nq)}-jobs${c ? '-in-' + c.naukri : ''}?` + nk.toString() });
+  // spaces as %20, not +: Naukri shows k in its search box as typed, so a + would read "Data+analyst"
+  out.push({ site: 'Naukri', key: 'nk', url: `https://www.naukri.com/${slug(nq)}-jobs${c ? '-in-' + c.naukri : ''}?` + nk.toString().replace(/\+/g, '%20') });
   // Indeed
   const ind = new URLSearchParams({ q: byTitle ? title : skills.map(qt).join(' OR '), l: remote ? 'Remote' : c ? c.name : 'India' });
   if (a.days) ind.set('fromage', String(a.days));
