@@ -12,179 +12,127 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Offer-letter green on a soft mint page; white cards; each job site keeps its own colour dot. */
-:root { --bg: #EEF6F2; --card: #FFFFFF; --ink: #0E1A16; --soft: #56655F; --line: #D8E5DE; --go: #0B7A5C; --gobg: #DDF3EA; --godark: #075E47;
-  --amb: #9A5B00; --ambbg: #FFF3D6; --shadow: 0 1px 2px rgba(14,26,22,.06), 0 10px 28px rgba(14,26,22,.08); }
+:root { --bg: #EEF6F2; --card: #FFFFFF; --ink: #0E1A16; --soft: #56655F; --line: #D8E5DE; --go: #0B7A5C; --gobg: #DDF3EA; --amb: #9A5B00; --ambbg: #FFF3D6;
+  --shadow: 0 1px 2px rgba(14,26,22,.06), 0 10px 28px rgba(14,26,22,.08); }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button, label[for], .site { cursor: pointer; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button, label[for] { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
-.wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+.wrap { max-width: 540px; margin: 0 auto; padding: 18px 16px 40px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand img { width: 36px; height: 36px; flex: none; }
-.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
-h1 { margin: 18px 0 6px; font: 800 34px/1.06 'Sora', sans-serif; letter-spacing: -.035em; }
+.brand img { width: 34px; height: 34px; flex: none; }
+.brand b { font: 800 21px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+.mini { border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; min-height: 36px; padding: 0 14px; font-weight: 800; font-size: 13.5px; }
+/* start */
+h1 { margin: 22px 0 8px; font: 800 33px/1.06 'Sora', sans-serif; letter-spacing: -.035em; }
 .sub { margin: 0; color: var(--soft); font-size: 15.5px; }
-.big { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; margin-top: 18px; border-radius: 16px; border: 0; background: var(--go); color: #fff; font: 800 18px/1 'Sora', sans-serif; box-shadow: 0 8px 20px rgba(11,122,92,.28); }
-.big:active { transform: scale(.985); }
-.big svg { width: 22px; height: 22px; }
-.safe { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 0; font-size: 13.5px; color: var(--soft); }
-.safe svg { width: 16px; height: 16px; color: var(--go); flex: none; }
-.link { background: none; border: 0; padding: 0; color: var(--go); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.paste { margin-top: 14px; }
-.paste textarea { width: 100%; min-height: 150px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); font-size: 15px; line-height: 1.45; resize: vertical; outline: none; }
-.paste textarea:focus, .field:focus-within { border-color: var(--go); box-shadow: 0 0 0 4px var(--gobg); }
-.ghostbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 15px; }
-.solid { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 13px; border: 0; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.how { margin-top: 26px; display: grid; gap: 10px; }
-.how div { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
-.how i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--gobg); color: var(--go); font: 800 15px/1 'Sora', sans-serif; font-style: normal; }
-.how b { display: block; font-size: 15px; } .how p { margin: 2px 0 0; color: var(--soft); font-size: 14px; line-height: 1.4; }
-.msg { margin-top: 14px; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; line-height: 1.45; background: var(--ambbg); color: #5a3a00; border: 1px solid #f0dca0; }
-.reading { margin-top: 18px; display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); font-weight: 700; }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; margin-top: 20px; border-radius: 16px; background: var(--go); color: #fff; font: 800 18px/1 'Sora', sans-serif; box-shadow: 0 8px 20px rgba(11,122,92,.28); }
+.big:active, .second:active { transform: scale(.985); }
+.big svg, .second svg { width: 21px; height: 21px; flex: none; }
+.second { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 50px; margin-top: 8px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 15.5px; }
+.second svg { color: var(--go); }
+.safe { display: flex; gap: 7px; align-items: center; justify-content: center; margin: 12px 0 0; font-size: 13px; color: var(--soft); text-align: center; }
+.safe svg { width: 15px; height: 15px; color: var(--go); flex: none; }
+.link { background: none; border: 0; padding: 0; color: var(--go); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.steps { display: flex; gap: 6px; margin: 26px 0 0; padding: 0; list-style: none; }
+.steps li { flex: 1; background: var(--card); border-radius: 14px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1.3; box-shadow: var(--shadow); }
+.steps b { display: block; margin: 0 auto 4px; width: 26px; height: 26px; line-height: 26px; border-radius: 8px; background: var(--gobg); color: var(--go); font-size: 13px; }
+.reading { margin-top: 16px; display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); font-weight: 700; font-size: 15px; }
 .spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--gobg); border-top-color: var(--go); animation: spin .8s linear infinite; flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
-h2 { margin: 26px 0 8px; font: 800 12.5px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
-.card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; }
-.card + .card { margin-top: 12px; }
-.lbl { display: block; font-weight: 800; font-size: 14.5px; margin: 0 0 8px; }
-.lbl small { font-weight: 600; color: var(--soft); font-size: 13px; }
-.part + .part { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; padding: 7px 13px; font-size: 14px; font-weight: 700; line-height: 1.2; }
-.chip.on { background: var(--go); border-color: var(--go); color: #fff; }
-.chip.add::before { content: '+'; font-weight: 800; color: var(--go); }
-.chip.on .x { opacity: .8; font-weight: 800; }
-.note { margin: 8px 0 0; font-size: 13px; color: var(--soft); line-height: 1.4; }
-.note.warn { color: var(--amb); font-weight: 700; }
-.field { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); padding: 4px 4px 4px 12px; margin-top: 10px; }
-.field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 15px; height: 40px; }
-.field button { border: 0; border-radius: 10px; background: var(--ink); color: #fff; height: 40px; padding: 0 14px; font-weight: 800; font-size: 14px; }
-select { width: 100%; height: 48px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); padding: 0 12px; font-size: 15.5px; font-weight: 700; -webkit-appearance: none; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2356655F' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.check { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; font-size: 14.5px; }
-.check input { width: 22px; height: 22px; accent-color: var(--go); }
-.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #E6EEEA; border-radius: 13px; padding: 4px; }
-.seg button { border: 0; background: transparent; border-radius: 10px; min-height: 40px; font-weight: 700; font-size: 13.5px; color: var(--soft); padding: 0 4px; }
-.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(14,26,22,.12); }
-/* the searches */
-.job { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
-.job + .job { margin-top: 12px; }
-.job .top { background: var(--go); color: #fff; padding: 14px 16px 12px; }
-.job .top b { display: block; font: 800 22px/1.15 'Sora', sans-serif; letter-spacing: -.02em; }
-.job .top small { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; opacity: .9; }
-.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
-.site { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); text-decoration: none; color: var(--ink); font-weight: 800; font-size: 15px; }
-.site:active { transform: scale(.98); }
-.site i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.site span { flex: 1; }
-.site svg { width: 16px; height: 16px; color: var(--soft); flex: none; }
-.site.wide { grid-column: 1 / -1; }
-.copybox { display: flex; gap: 8px; align-items: stretch; margin-top: 4px; }
-.copybox code { flex: 1; min-width: 0; background: #F3F7F5; border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; font: 600 13.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
-.tip { margin-top: 12px; display: grid; grid-template-columns: 34px 1fr; gap: 12px; background: var(--gobg); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
-.tip i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--go); color: #fff; font-style: normal; font-weight: 800; }
-details { margin-top: 14px; font-size: 14px; color: var(--soft); }
-details summary { font-weight: 700; cursor: pointer; }
-details pre { white-space: pre-wrap; word-break: break-word; background: var(--card); border-radius: 12px; padding: 12px; font: 400 12.5px/1.45 ui-monospace, Menlo, monospace; max-height: 260px; overflow: auto; color: var(--ink); }
-.foot { margin-top: 30px; text-align: center; font-size: 13.5px; color: var(--soft); line-height: 1.6; }
-.foot a { color: var(--go); font-weight: 700; }
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); z-index: 9; }
-/* summary rows */
-.sum { display: grid; gap: 0; }
-.sum .r { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line); }
-.sum .r:first-child { border-top: 0; padding-top: 2px; }
-.sum .k { font-size: 13px; font-weight: 700; color: var(--soft); padding-top: 3px; }
-.sum .v { font-weight: 700; font-size: 15px; line-height: 1.4; min-width: 0; }
-.sum .v small { display: block; font-weight: 600; font-size: 12.5px; color: var(--soft); margin-top: 2px; }
-.sum .v.miss { color: var(--soft); font-weight: 600; }
-.sum select { height: 42px; font-size: 15px; }
-.chip.sk { padding: 6px 11px; font-size: 13.5px; }
-/* the filter */
-.filter { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; border: 2px solid var(--gobg); }
-.filter .in { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.filter label.fl { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 13px; background: #fff; padding: 0 12px; min-height: 50px; }
-.filter label.fl:focus-within { border-color: var(--go); box-shadow: 0 0 0 4px var(--gobg); }
-.filter label.fl svg { width: 18px; height: 18px; color: var(--soft); flex: none; }
-.filter label.fl input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; height: 46px; }
-.filter .go { width: 100%; min-height: 50px; border: 0; border-radius: 13px; background: var(--go); color: #fff; font: 800 16px/1 'Sora', sans-serif; }
-.filter .ideas { margin-top: 10px; }
-.opts { display: grid; gap: 10px; margin: 0 0 12px; }
-.active { display: flex; align-items: center; gap: 10px; justify-content: space-between; background: var(--gobg); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
-.active button { border: 0; background: var(--card); border-radius: 10px; min-height: 36px; padding: 0 12px; font-weight: 800; font-size: 13.5px; }
-.job .top.skill { background: #0E1A16; }
-.or2 { display: flex; gap: 8px; margin-top: 8px; }
-.or2 label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 14.5px; cursor: pointer; }
-.or2 svg { width: 18px; height: 18px; color: var(--go); }
-.bar { height: 6px; border-radius: 99px; background: var(--gobg); overflow: hidden; margin-top: 8px; }
+.bar { height: 5px; border-radius: 99px; background: var(--gobg); overflow: hidden; margin-top: 7px; }
 .bar i { display: block; height: 100%; width: 0; background: var(--go); transition: width .3s; }
-@media (max-width: 380px) { h1 { font-size: 30px; } .seg button { font-size: 12.5px; } .site { padding: 0 10px; gap: 8px; font-size: 14.5px; } }
-@media (max-width: 340px) { .sites { grid-template-columns: 1fr; } }
+.msg { margin-top: 14px; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; line-height: 1.45; background: var(--ambbg); color: #5a3a00; border: 1px solid #f0dca0; }
+/* the CV card */
+.lbl { margin: 22px 0 8px; font: 800 12px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+.chip.on { background: var(--go); border-color: var(--go); color: #fff; }
+.chip.role { font-size: 14.5px; padding: 7px 12px; }
+.chip.more { background: transparent; color: var(--go); border-style: dashed; }
+.chip .x { opacity: .75; font-weight: 800; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: 14px; font-weight: 700; }
+.meta span { color: var(--soft); font-weight: 600; }
+.meta select { height: 34px; border: 1.5px solid var(--line); border-radius: 99px; background-color: var(--gobg); padding: 0 28px 0 12px; font-size: 14px; font-weight: 800; color: var(--ink); -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230E1A16' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.meta select.ask { background-color: var(--ambbg); border-color: #f0dca0; }
+.skills { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.skills small { display: block; margin-top: 7px; font-size: 12px; color: var(--soft); }
+.warn { color: var(--amb) !important; font-weight: 700 !important; }
+/* filter */
+.filter { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 6px; margin-top: 12px; }
+.filter input { min-width: 0; height: 46px; border: 0; border-radius: 11px; background: #F2F7F4; padding: 0 12px; font-size: 16px; outline: none; }
+.filter input:focus { box-shadow: inset 0 0 0 2px var(--go); background: #fff; }
+.filter button { height: 46px; border: 0; border-radius: 11px; background: var(--go); color: #fff; font-weight: 800; padding: 0 16px; }
+.ideas { display: flex; gap: 6px; overflow-x: auto; margin: 8px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; }
+.ideas::-webkit-scrollbar { display: none; }
+.ideas .chip { flex: none; background: transparent; }
+.ideas .chip::before { content: '+'; color: var(--go); font-weight: 800; }
+.opts { display: flex; gap: 6px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+.opts span { font-size: 13px; font-weight: 700; color: var(--soft); margin-right: 2px; }
+.pill { border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; min-height: 34px; padding: 0 12px; font-size: 13px; font-weight: 800; color: var(--soft); }
+.pill.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.active { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--gobg); border-radius: 14px; padding: 9px 10px 9px 14px; margin-top: 12px; font-size: 14px; font-weight: 700; }
+.active button { flex: none; border: 0; background: var(--card); border-radius: 10px; min-height: 34px; padding: 0 12px; font-weight: 800; font-size: 13px; }
+/* the searches */
+.job { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; margin-top: 10px; }
+.job h3 { margin: 0; font: 800 19px/1.2 'Sora', sans-serif; letter-spacing: -.015em; }
+.job p { margin: 3px 0 10px; font-size: 13px; color: var(--soft); font-weight: 600; }
+.sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.site { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 6px; border-radius: 12px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 800; font-size: 14px; white-space: nowrap; }
+.site:active { transform: scale(.97); background: #F2F7F4; }
+.site i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.empty { margin-top: 10px; background: var(--card); border-radius: 18px; padding: 18px; text-align: center; color: var(--soft); font-size: 14.5px; box-shadow: var(--shadow); }
+.share { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 18px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 15px; }
+.foot { margin-top: 28px; text-align: center; font-size: 13px; color: var(--soft); line-height: 1.6; }
+.foot a { color: var(--go); font-weight: 700; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); z-index: 9; max-width: 90vw; }
+@media (max-width: 400px) { h1 { font-size: 30px; } .filter { grid-template-columns: 1fr auto; } .filter input:first-child { grid-column: 1 / -1; } .site { font-size: 13.5px; } }
+@media (max-width: 330px) { .sites { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><img src="icon.svg" alt=""><b>Job Finder</b></div>
+  <div class="head"><div class="brand"><img src="icon.svg" alt=""><b>Job Finder</b></div><button class="mini" id="again" type="button" hidden>New CV</button></div>
 
   <section id="start">
-    <h1>Find jobs that fit your CV</h1>
-    <p class="sub">Send your CV as a PDF or a photo. It reads your skills, experience and education, and gives you job searches on LinkedIn, Naukri, Indeed and Google that are already done for you.</p>
+    <h1>Jobs that fit your CV</h1>
+    <p class="sub">Send your CV as a PDF or a photo. We read your skills, experience and education, and open job searches that are already done for you.</p>
     <label class="big" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Choose your CV</label>
     <input id="file" type="file" multiple accept=".pdf,.docx,.txt,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
-    <div class="or2"><label for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Take a photo of it</label></div>
+    <label class="second" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Take a photo of it</label>
     <input id="cam" type="file" accept="image/*" capture="environment" hidden>
     <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>PDF, Word or photos. Read on your phone, never uploaded.</p>
-    <p class="safe" style="margin-top:4px">No CV? <button class="link" id="showPaste" type="button">Paste the text</button> or <button class="link" id="typeRole" type="button">just search a job</button></p>
-    <div class="paste" id="pasteBox" hidden>
-      <textarea id="pasteText" placeholder="Paste your whole CV here…"></textarea>
-      <div class="row"><button class="solid" id="readPaste" type="button">Read it</button></div>
-    </div>
     <div id="reading" class="reading" hidden><div class="spin"></div><div style="flex:1"><span id="readingText">Reading your CV…</span><div class="bar" id="bar" hidden><i id="barFill"></i></div></div></div>
     <div id="startMsg" class="msg" hidden></div>
-    <div class="how">
-      <div><i>1</i><span><b>Send your CV</b><p>A PDF, a Word file, or photos of the pages. Two-page CVs work too: pick both photos.</p></span></div>
-      <div><i>2</i><span><b>It reads it</b><p>Your skills, the jobs you've done, how many years, your degree and your city.</p></span></div>
-      <div><i>3</i><span><b>Your searches are ready</b><p>Tap LinkedIn, Naukri, Indeed, Google or foundit. Each opens with the search already done. Want something else? Type the job and the place.</p></span></div>
-    </div>
+    <p class="safe" style="margin-top:14px">No CV? <button class="link" id="typeRole" type="button">Just search a job</button></p>
+    <ol class="steps"><li><b>1</b>Send your CV</li><li><b>2</b>We read it</li><li><b>3</b>Tap a job site</li></ol>
   </section>
 
   <section id="result" hidden>
-    <h2 id="readHead">From your CV</h2>
-    <div class="card sum" id="sum"></div>
+    <div class="lbl" id="cvLbl">From your CV</div>
+    <div class="card" id="cv"></div>
 
-    <h2>Want a specific job?</h2>
     <form class="filter" id="filter">
-      <div class="in">
-        <label class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><input id="fJob" list="jobList" placeholder="Job you want" autocomplete="off" enterkeyhint="next"></label>
-        <label class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="fPlace" list="placeList" placeholder="City or town, or Remote" autocomplete="off" enterkeyhint="search"></label>
-        <button class="go" type="submit">Search this job</button>
-      </div>
-      <div class="ideas" id="ideasBox"><div class="note" style="margin:0 0 6px">Ideas from your CV:</div><div class="chips" id="ideas"></div></div>
+      <input id="fJob" list="jobList" placeholder="Other job?" autocomplete="off" enterkeyhint="next" aria-label="Job you want">
+      <input id="fPlace" list="placeList" placeholder="City or Remote" autocomplete="off" enterkeyhint="search" aria-label="City, town or Remote">
+      <button type="submit">Search</button>
       <datalist id="jobList"></datalist><datalist id="placeList"></datalist>
     </form>
+    <div class="ideas" id="ideas"></div>
 
-    <h2 id="jobsHead">Jobs already searched for you</h2>
-    <div class="opts">
-      <div class="seg" id="age"><button type="button" data-v="1">24 hours</button><button type="button" data-v="3">3 days</button><button type="button" data-v="7">Week</button><button type="button" data-v="any">Any time</button></div>
-      <label class="check" style="margin:0"><input type="checkbox" id="remote"> Remote / work from home only</label>
-    </div>
+    <div class="opts" id="age"><span>Posted</span><button type="button" class="pill" data-v="1">24 h</button><button type="button" class="pill" data-v="3">3 days</button><button type="button" class="pill" data-v="7">Week</button><button type="button" class="pill" data-v="any">Any</button></div>
     <div id="active" class="active" hidden></div>
     <div id="jobs"></div>
-    <div class="tip"><i>✓</i><span><b>Open these every morning.</b> With "24 hours" on, you only see new jobs, so you can be one of the first to apply.</span></div>
-
-    <div class="row" style="margin-top:18px">
-      <button class="ghostbtn" id="share" type="button">Send to a friend who's job hunting</button>
-      <button class="ghostbtn" id="again" type="button">Start again</button>
-    </div>
-    <p class="note" id="savedNote">Saved on this phone, so your searches are here tomorrow. Your CV itself isn't kept.</p>
-    <details id="rawBox" hidden><summary>See the text it read</summary><pre id="raw"></pre></details>
+    <button class="share" id="share" type="button">Send to a friend who's job hunting</button>
   </section>
 
-  <p class="foot">Free. Your CV is read on this phone and never uploaded.<br>Made by <a href="https://www.instagram.com/raj_triess/" target="_blank" rel="noopener">@raj_triess</a> · <a href="https://rajmans123-netizen.github.io/" target="_blank" rel="noopener">More free apps</a></p>
+  <p class="foot">Free. Your CV is read on this phone and never uploaded.<br>Your searches stay on this phone for next time.<br>Made by <a href="https://www.instagram.com/raj_triess/" target="_blank" rel="noopener">@raj_triess</a> · <a href="https://rajmans123-netizen.github.io/" target="_blank" rel="noopener">More free apps</a></p>
 </div>
 <div class="toast" id="toast" hidden></div>
 <script type="module" src="app.js"></script>

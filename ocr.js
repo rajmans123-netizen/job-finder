@@ -39,6 +39,8 @@ export function toCanvas(src, w0, h0, maxW = 2000) {
 // canvases: one per page. progress(text, 0..1)
 export async function readCanvases(canvases, progress) {
   const out = [];
+  // the first time, the reader downloads its English model (a few MB): show that, so it doesn't look stuck
+  onProg = m => { if (/loading|initializ/.test(m.status)) progress?.('Getting the photo reader ready (first time only)', m.progress || 0); };
   progress?.('Getting the photo reader ready', 0);
   const w = await worker();
   for (let i = 0; i < canvases.length; i++) {

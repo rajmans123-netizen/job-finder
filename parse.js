@@ -130,13 +130,13 @@ const NOT_BUILDINGS = /(solutions?|software|cloud|enterprise|data|technical|syst
 // ---------- skills: [shown name, pattern]; the pattern is a plain phrase unless it starts with '/'
 export const SKILLS = [
   ['Python', 'python'], ['Java', '/\\bjava\\b(?!\\s*script)/'], ['JavaScript', '/\\bjavascript\\b|\\bjs\\b/'], ['TypeScript', 'typescript'], ['C++', '/(?:^|[^a-z0-9])c\\+\\+/'], ['C#', '/(?:^|[^a-z0-9])c#/'],
-  ['Go', '/\\bgolang\\b/'], ['Kotlin', 'kotlin'], ['Swift', '/\\bswift\\b(?!\\s*code)/'], ['PHP', 'php'], ['Ruby', '/\\bruby\\b/'], ['Rust', '/\\brust\\b(?!\\s*proof)/'], ['R', '/(?:^|[,|•·:;(]\\s*)r(?=\\s*(?:[,|•·;)]|$|programming|studio))/m'],
+  ['Go', '/\\bgolang\\b/'], ['Kotlin', 'kotlin'], ['Swift', '/\\bswiftui\\b|\\bswift\\b(?=[^.]*\\b(?:ios|xcode|objective[\\s-]*c|uikit|cocoa|kotlin|android)\\b)|\\b(?:ios|xcode|objective[\\s-]*c|uikit|kotlin)\\b[^.]*\\bswift\\b|\\bswift(?=\\s*(?:[,|•·;\\/)]|$))/'], ['PHP', 'php'], ['Ruby', '/\\bruby\\b(?=\\s*(?:on\\s*rails|[,|•·;\\/)]|$|developer|programming))/'], ['Rust', '/\\brust\\b(?!\\s*proof)/'], ['R', '/(?:^|[,|•·:;(]\\s*)r(?=\\s*(?:[,|•·;)]|$|programming|studio))/m'],
   ['SQL', '/\\bsql\\b/'], ['MySQL', 'mysql'], ['PostgreSQL', '/postgre\\s*sql|\\bpostgres\\b/'], ['MongoDB', '/mongo\\s*db/'], ['Oracle', '/\\boracle\\b/'],
-  ['Excel', '/\\b(?:ms[\\s-]*|microsoft\\s+|advanced\\s+)?excel\\b(?!\\s*(?:lent|led|ling|s\\b))/'], ['VBA', '/\\bvba\\b|\\bmacros\\b/'], ['Power BI', '/power[\\s-]*bi\\b/'], ['Tableau', 'tableau'], ['Looker', 'looker'], ['SAS', '/\\bsas\\b/'], ['SPSS', 'spss'],
+  ['Excel', '/\\b(?:ms[\\s-]*|microsoft\\s+|advanced\\s+)excel\\b|\\bexcel\\b(?!\\s+(?:in|at)\\b)/'], ['VBA', '/\\bvba\\b|\\bmacros\\b/'], ['Power BI', '/power[\\s-]*bi\\b/'], ['Tableau', 'tableau'], ['Looker', 'looker'], ['SAS', '/\\bsas\\b/'], ['SPSS', 'spss'],
   ['Pandas', 'pandas'], ['NumPy', 'numpy'], ['Scikit-learn', '/scikit[\\s-]*learn|sklearn/'], ['TensorFlow', 'tensorflow'], ['PyTorch', 'pytorch'], ['Machine Learning', '/machine[\\s-]*learning/'], ['Deep Learning', '/deep[\\s-]*learning/'],
-  ['NLP', '/\\bnlp\\b|natural language processing/'], ['Generative AI', '/generative\\s*ai|\\bgen\\s*ai\\b|\\bllms?\\b|langchain|prompt engineering/'], ['Statistics', '/\\bstatistics\\b|\\bstatistical\\b/'],
+  ['NLP', '/\\bnlp\\b|natural language processing/'], ['Generative AI', '/generative\\s*ai|\\bgen\\s*ai\\b|large language models?|langchain|prompt engineering/'], ['Statistics', '/\\bstatistics\\b|\\bstatistical\\b/'],
   ['Spark', '/\\b(?:apache\\s+|py)?spark\\b/'], ['Hadoop', 'hadoop'], ['Airflow', 'airflow'], ['Snowflake', 'snowflake'], ['Databricks', 'databricks'], ['ETL', '/\\betl\\b/'],
-  ['React', '/\\breact(?:\\.?js)?\\b(?!\\s*native)/'], ['React Native', '/react[\\s-]*native/'], ['Angular', '/\\bangular(?:js)?\\b/'], ['Vue', '/\\bvue(?:\\.?js)?\\b/'], ['Next.js', '/\\bnext\\.?js\\b/'], ['Node.js', '/\\bnode(?:\\.?js)?\\b/'], ['Express', '/\\bexpress(?:\\.?js)?\\b(?!\\s*(?:delivery|interest|entry))/'],
+  ['React', '/\\breact\\.?js\\b|\\breactjs\\b|\\breact\\b(?!\\s*native)(?=\\s*(?:[,|•·;\\/)&+.]|$|developer|hooks|redux|front|application|apps?\\b|components?|router|query|(?:and|with)\\s+(?:redux|node|next|typescript|javascript|tailwind|angular|vue|express)))/'], ['React Native', '/react[\\s-]*native/'], ['Angular', '/\\bangular(?:js)?\\b/'], ['Vue', '/\\bvue(?:\\.?js)?\\b/'], ['Next.js', '/\\bnext\\.?js\\b/'], ['Node.js', '/\\bnode\\.?js\\b|\\bnodejs\\b|\\bnode\\b(?=\\s*(?:[,|•·;\\/)&+]|$|developer|backend|(?:and|with)\\s+(?:express|mongo|react|sql|mysql|postgres)))/'], ['Express', '/\\bexpress(?:\\.?js)?\\b(?!\\s*(?:delivery|interest|entry))/'],
   ['Django', 'django'], ['Flask', '/\\bflask\\b/'], ['Spring Boot', '/spring[\\s-]*boot/'], ['.NET', '/(?:^|[^a-z0-9])(?:asp)?\\.net\\b|\\bdot\\s*net\\b/'], ['HTML', '/\\bhtml5?\\b/'], ['CSS', '/\\bcss3?\\b/'], ['Tailwind', 'tailwind'], ['Bootstrap', '/\\bbootstrap\\b/'],
   ['WordPress', 'wordpress'], ['Shopify', 'shopify'], ['REST APIs', '/\\brest(?:ful)?\\s*apis?\\b/'], ['GraphQL', 'graphql'], ['Microservices', 'microservices'], ['Git', '/\\bgit(?:hub|lab)?\\b/'], ['Docker', 'docker'], ['Kubernetes', '/kubernetes|\\bk8s\\b/'],
   ['Jenkins', 'jenkins'], ['CI/CD', '/\\bci\\s*\\/\\s*cd\\b/'], ['Terraform', 'terraform'], ['AWS', '/\\baws\\b|amazon web services/'], ['Azure', '/\\bazure\\b/'], ['Google Cloud', '/\\bgcp\\b|google cloud/'], ['Linux', '/\\blinux\\b|\\bubuntu\\b/'], ['Shell scripting', '/shell\\s*scripting|\\bbash\\b/'],
@@ -144,15 +144,15 @@ export const SKILLS = [
   ['Selenium', 'selenium'], ['Cypress', '/\\bcypress\\b/'], ['Playwright', 'playwright'], ['JMeter', 'jmeter'], ['Postman', 'postman'], ['Appium', 'appium'], ['Manual testing', '/manual\\s*testing/'], ['API testing', '/api\\s*testing/'],
   ['Android', '/\\bandroid\\b/'], ['iOS', '/\\bios\\b/'], ['Flutter', 'flutter'], ['Unity', '/\\bunity\\s*(?:3d|engine)?\\b(?=.*(?:game|c#|3d|engine))|\\bunity3d\\b/'], ['Salesforce', 'salesforce'], ['SAP', '/\\bsap\\b/'],
   ['Figma', 'figma'], ['Adobe XD', '/adobe\\s*xd/'], ['Photoshop', 'photoshop'], ['Illustrator', '/\\billustrator\\b/'], ['InDesign', 'indesign'], ['CorelDRAW', '/corel\\s*draw/'], ['Canva', '/\\bcanva\\b/'],
-  ['Premiere Pro', '/premiere\\s*pro|adobe premiere/'], ['After Effects', '/after\\s*effects/'], ['Final Cut Pro', '/final\\s*cut/'], ['DaVinci Resolve', '/davinci/'], ['Blender', '/\\bblender\\b/'], ['3ds Max', '/3ds\\s*max/'], ['SketchUp', '/sketch\\s*up/'], ['V-Ray', '/v[\\s-]*ray\\b/'],
+  ['Premiere Pro', '/premiere\\s*pro|adobe premiere/'], ['After Effects', '/after\\s*effects/'], ['Final Cut Pro', '/final\\s*cut/'], ['DaVinci Resolve', '/davinci/'], ['Blender', '/\\bblender\\b/'], ['3ds Max', '/3ds\\s*max/'], ['SketchUp', '/sketch\\s*up/'], ['V-Ray', '/\\bv[\\s-]*ray\\b/'],
   ['AutoCAD', '/auto\\s*cad/'], ['Revit', '/\\brevit\\b/'], ['STAAD Pro', '/staad/'], ['ETABS', '/\\betabs\\b/'], ['SolidWorks', '/solid\\s*works/'], ['CATIA', '/\\bcatia\\b/'], ['Creo', '/\\bcreo\\b|pro[\\s\\/-]*e\\b/'], ['Siemens NX', '/\\bunigraphics\\b|\\bnx\\s*(?:cad|\\d+)\\b|siemens\\s*nx/'],
   ['ANSYS', '/\\bansys\\b/'], ['MATLAB', 'matlab'], ['PLC', '/\\bplc\\b/'], ['SCADA', '/\\bscada\\b/'], ['Embedded C', '/embedded\\s*c\\b/'], ['Verilog', '/verilog|\\bvhdl\\b/'], ['GD&T', '/gd\\s*&\\s*t/'], ['Six Sigma', '/six\\s*sigma/'], ['Lean', '/\\blean\\s*(?:manufacturing|six|principles)/'], ['Kaizen', 'kaizen'],
   ['Primavera', 'primavera'], ['MS Project', '/ms\\s*project|microsoft\\s*project/'], ['MS Office', '/ms[\\s-]*office|microsoft\\s*office/'],
   ['SEO', '/\\bseo\\b/'], ['Google Ads', '/google\\s*ads|adwords/'], ['Meta Ads', '/meta\\s*ads|facebook\\s*ads|instagram\\s*ads/'], ['Google Analytics', '/google\\s*analytics|\\bga4\\b/'], ['Social media marketing', '/social\\s*media\\s*(?:marketing|management)/'], ['Email marketing', '/e-?mail\\s*marketing|mailchimp/'],
   ['Content writing', '/content\\s*writing/'], ['Copywriting', 'copywriting'], ['HubSpot', 'hubspot'], ['Zoho', '/\\bzoho\\b/'], ['CRM', '/\\bcrm\\b/'],
   ['Tally', '/\\btally\\b/'], ['GST', '/\\bgst\\b/'], ['TDS', '/\\btds\\b/'], ['Income tax', '/income\\s*tax|\\bitr\\b/'], ['Accounts payable', '/accounts?\\s*payable/'], ['Accounts receivable', '/accounts?\\s*receivable/'], ['Bank reconciliation', '/bank\\s*reconcil/'],
-  ['Financial modelling', '/financial\\s*model/'], ['Valuation', '/\\bvaluations?\\b/'], ['Ind AS', '/ind\\s*as\\b|\\bifrs\\b/'], ['Auditing', '/\\baudit(?:ing)?\\b/'], ['Payroll', '/\\bpayroll\\b/'],
-  ['Recruitment', '/\\brecruitment\\b|\\bsourcing\\b|talent\\s*acquisition/'], ['Onboarding', '/\\bonboarding\\b/'], ['Lead generation', '/lead\\s*generation/'], ['Cold calling', '/cold\\s*calling/'], ['B2B sales', '/b2b\\s*sales/'],
+  ['Financial modelling', '/financial\\s*model/'], ['Valuation', '/\\bvaluations?\\b/'], ['Ind AS', '/\\bind\\s*as\\b|\\bifrs\\b/'], ['Auditing', '/\\baudit(?:ing)?\\b/'], ['Payroll', '/\\bpayroll\\b/'],
+  ['Recruitment', '/\\brecruitment\\b|(?:candidate|talent|profile)\\s*sourcing|talent\\s*acquisition/'], ['Onboarding', '/\\bonboarding\\b/'], ['Lead generation', '/lead\\s*generation/'], ['Cold calling', '/cold\\s*calling/'], ['B2B sales', '/b2b\\s*sales/'],
   ['Inventory management', '/inventory\\s*(?:management|control)/'], ['Procurement', '/\\bprocurement\\b/'], ['Vendor management', '/vendor\\s*management/'], ['Logistics', '/\\blogistics\\b/'], ['Data entry', '/data\\s*entry/'], ['Typing', '/typing\\s*speed|\\bwpm\\b/'],
   ['Pharmacovigilance', 'pharmacovigilance'], ['GMP', '/\\bgmp\\b/'], ['HPLC', '/\\bhplc\\b/'], ['ICD-10', '/icd[\\s-]*10/'],
 ];
@@ -205,18 +205,18 @@ const CITY_RES = CITIES.map(c => ({ c, res: c.words.map(phraseRe) }));
 export const byTitle = name => TITLES.find(t => t.title.toLowerCase() === String(name).toLowerCase());
 
 export function normalise(text) {
-  return String(text || '').replace(/\r/g, '').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑‒–—―]/g, '-').replace(/\u00a0/g, ' ')
+  return String(text || '').replace(/\r/g, '').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑‒–—―]/g, '-').replace(/[\u00a0\u2000-\u200b\u202f\u205f\u3000\ufeff]/g, ' ')
     .split('\n').map(l => l.replace(/[ \t]+/g, ' ').trim()).join('\n');
 }
 
 // ---------- sections: which heading each line sits under
-const HW = '(?:work experience|professional experience|relevant experience|industry experience|experience|experiences|employment history|employment|work history|career history|internships?|education|educational qualifications?|academic qualifications?|academic details|academics?|qualifications?|technical skills|key skills|core skills|skills|skill set|projects?|academic projects|key projects|certifications?|certificates|courses|achievements|awards|languages|hobbies|interests|personal details|personal information|personal profile|declaration|summary|profile|profile summary|professional summary|career objective|objective|about me|extra[\\s-]?curricular(?: activities)?|activities|publications|references|trainings?|strengths|contact|contact details|tools|software skills)';
-const HEAD = new RegExp(`^[^a-z0-9]{0,3}${HW}(?:\\s*(?:&|and|/|,)\\s*${HW})?\\s*[:|-]?\\s*$`);
+const HW = '(?:work experience|professional experience|job experience|employment details|experience details|work profile|professional journey|organi[sz]ational experience|educational background|education details|academic background|academic profile|it skills|computer skills|technical proficiency|core competencies|competencies|areas of expertise|expertise|career summary|professional profile|relevant experience|industry experience|experience|experiences|employment history|employment|work history|career history|internships?|education|educational qualifications?|academic qualifications?|academic details|academics?|qualifications?|technical skills|key skills|core skills|skills|skill set|projects?|academic projects|key projects|certifications?|certificates|courses|achievements|awards|languages|hobbies|interests|personal details|personal information|personal profile|declaration|summary|profile|profile summary|professional summary|career objective|objective|about me|extra[\\s-]?curricular(?: activities)?|activities|publications|references|trainings?|strengths|contact|contact details|tools|software skills)';
+const HEAD = new RegExp(`^(?:\\d{1,2}[.)]\\s*)?[^a-z0-9]{0,3}${HW}(?:\\s*(?:&|and|/|,)\\s*${HW})?\\s*(?:\\([^)]{0,24}\\))?\\s*[:|-]?\\s*$`);
 function sectionOf(h) {
-  if (/experience|employment|work history|career history/.test(h)) return 'exp';   // "Experience & Internships": each internship entry is skipped on its own
+  if (/experience|employment|work history|career history|work profile|professional journey/.test(h)) return 'exp';   // "Experience & Internships": each internship entry is skipped on its own
   if (/intern/.test(h)) return 'intern';
   if (/education|academic|qualification/.test(h)) return 'edu';
-  if (/skill|tools/.test(h)) return 'skills';
+  if (/skill|tools|competenc|expertise|proficien/.test(h)) return 'skills';
   if (/project/.test(h)) return 'projects';
   if (/summary|profile|objective|about me/.test(h)) return 'summary';
   return 'other';
@@ -273,7 +273,7 @@ export function findSkills(lines, secs) {
 // ---------- years worked, from the date ranges under the experience heading
 const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 const DATE_TOKEN = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?[\s,'-]*((?:19|20)\d{2}|'\d{2})\b|\b(\d{1,2})\s*[\/.-]\s*((?:19|20)\d{2})\b|\b((?:19|20)\d{2})\b|\b(present|current(?:ly)?|now|today|ongoing|date)\b/g;
-const SEP = /^\s*(?:-|to|till|until|~)\s*$/;
+const SEP = /^\s*(?:(?:-|~|to|till|until)\s*){1,2}$/;
 function tokens(line) {
   const out = []; let m; DATE_TOKEN.lastIndex = 0;
   while ((m = DATE_TOKEN.exec(line))) {
@@ -296,11 +296,14 @@ export function rangesIn(line, now = new Date()) {
     if (b.now) end = now.getFullYear() * 12 + now.getMonth() + 1;
     else end = b.monKnown ? b.year * 12 + b.mon + 1 : b.year * 12 + (a.monKnown ? a.mon : 0);
     if (end > start && end - start < 12 * 45 && a.year >= 1970) out.push([start, end]);
-    i++;
+    a.used = b.used = true; i++;
   }
+  // "since March 2021": from then to today
+  const nowM = now.getFullYear() * 12 + now.getMonth() + 1;
+  for (const a of tk) if (!a.now && !a.used && /\bsince\s*$/.test(low.slice(Math.max(0, a.s - 8), a.s)) && a.year * 12 + a.mon < nowM) out.push([a.year * 12 + a.mon, nowM]);
   return out;
 }
-const DEGREE = /\bb\.?\s?tech\b|\bb\.?\s?e\.?(?=\s|,|$)|bachelor|master'?s? (?:of|in)|\bm\.?\s?tech\b|\bmba\b|\bb\.?\s?com\b|\bm\.?\s?com\b|\bb\.?\s?sc\b|\bm\.?\s?sc\b|\bbca\b|\bmca\b|\bb\.?\s?a\.?(?=\s|,|$)|\bdegree\b|\bdiploma\b|\bcgpa\b|\bgpa\b|percentage|\bhsc\b|\bssc\b|class (?:x|xii|10|12)\b|\b(?:10|12)th\b|\bpgdm\b|\bph\.?d\b/;
+const DEGREE = /\bb\.?\s?tech\b|\bb\.\s?e\.?(?=[\s,(]|$)|\bbe\s*[-(]?\s*(?:in\s+)?(?:computer|mechanical|civil|electrical|electronics|chemical|production|automobile|instrumentation|information)|bachelor|master'?s? (?:of|in)|\bm\.?\s?tech\b|\bmba\b|\bb\.?\s?com\b|\bm\.?\s?com\b|\bb\.?\s?sc\b|\bm\.?\s?sc\b|\bbca\b|\bmca\b|\bb\.\s?a\.?(?=[\s,(]|$)|\bba\s*\(?\s*hons?\b|\bdegree\b|\bdiploma\b|\bcgpa\b|\bgpa\b|percentage|\bhsc\b|\bssc\b|class (?:x|xii|10|12)\b|\b(?:10|12)th\b|\bpgdm\b|\bph\.?d\b/;
 const SCHOOLING = /university|college|school|institute|academy|vidyalaya/;
 export function findYears(lines, secs, now = new Date()) {
   const ivs = [], loose = []; let sawExp = false;
@@ -361,9 +364,9 @@ export function findCity(lines, secs) {
 // ---------- education: the highest degree, its subject and year
 const DEG = [   // [pattern, short name, level]; a line takes its first match, so masters come before bachelors
   [/\bph\.?\s?d\b|doctorate/, 'PhD', 7],
-  [/\bmba\b|\bpgdm\b|\bpgdbm\b|master of business administration/, 'MBA', 6],
+  [/\bmba\b|\bm\.\s?b\.\s?a\b|\bpgdm\b|\bpgdbm\b|master of business administration/, 'MBA', 6],
   [/\bm\.?\s?tech\b|\bm\.\s?e\.?(?=[\s,(]|$)|master of (?:technology|engineering)/, 'M.Tech', 6],
-  [/\bmca\b|master of computer applications?/, 'MCA', 6],
+  [/\bmca\b|\bm\.\s?c\.\s?a\b|master of computer applications?/, 'MCA', 6],
   [/\bm\.?\s?pharm\b|\bpharm\.?\s?d\b/, 'M.Pharm', 6],
   [/\bm\.?\s?sc\b|master of science/, 'M.Sc', 6],
   [/\bm\.?\s?com\b|master of commerce/, 'M.Com', 6],
@@ -372,9 +375,9 @@ const DEG = [   // [pattern, short name, level]; a line takes its first match, s
   [/\bchartered accountant\b|\bca[\s-]*(?:final|inter(?:mediate)?)\b|\baca\b/, 'CA', 6],
   [/\bcompany secretary\b|\bcs[\s-]*(?:executive|professional)\b|\bacs\b/, 'CS', 6],
   [/\bm\.\s?a\.?(?=[\s,(]|$)|\bma\s+(?:in\s+)?(?:english|economics|psychology|history|sociology|political|hindi|journalism|education)|master of arts/, 'MA', 6],
-  [/\bb\.?\s?tech\b|\bb\.\s?e\.?(?=[\s,(]|$)|\bbe\s+(?:in\s+)?(?:computer|mechanical|civil|electrical|electronics|it\b|chemical|production|automobile|instrumentation|information)|bachelor of (?:technology|engineering)/, 'B.Tech', 5],
+  [/\bb\.?\s?tech\b|\bb\.\s?e\.?(?=[\s,(]|$)|\bbe\s*[-(]?\s*(?:in\s+)?(?:computer|mechanical|civil|electrical|electronics|it\b|chemical|production|automobile|instrumentation|information|e\s?&\s?tc|entc|extc)|bachelor of (?:technology|engineering)/, 'B.Tech', 5],
   [/\bb\.?\s?arch\b|bachelor of architecture/, 'B.Arch', 5],
-  [/\bbca\b|bachelor of computer applications?/, 'BCA', 5],
+  [/\bbca\b|\bb\.\s?c\.\s?a\b|bachelor of computer applications?/, 'BCA', 5],
   [/\bb\.?\s?pharm\b|bachelor of pharmacy|\bd\.?\s?pharm\b/, 'B.Pharm', 5],
   [/\bb\.?\s?sc\.?\s*\(?\s*nursing|\bgnm\b|general nursing/, 'B.Sc Nursing', 5],
   [/\bbpt\b|bachelor of physiotherapy/, 'BPT', 5],
@@ -382,11 +385,11 @@ const DEG = [   // [pattern, short name, level]; a line takes its first match, s
   [/\bllb\b|\bll\.b\b|bachelor of laws/, 'LLB', 5],
   [/\bbhm\b|\bbhmct\b|hotel management|hospitality management/, 'Hotel Management', 5],
   [/\bb\.?\s?ed\b|bachelor of education|\bd\.?\s?el\.?\s?ed\b/, 'B.Ed', 5],
-  [/\bbba\b|\bbbm\b|\bbms\b|bachelor of (?:business|management)/, 'BBA', 5],
+  [/\bbba\b|\bb\.\s?b\.\s?a\b|\bbbm\b|\bbms\b|bachelor of (?:business|management)/, 'BBA', 5],
   [/\bbaf\b|\bbfm\b|\bbbi\b|\bb\.?\s?com\b|bachelor of commerce/, 'B.Com', 5],
   [/\bbmm\b|\bbjmc\b|\bbamc\b|bachelor of mass|mass (?:media|communication)|journalism/, 'BMM', 5],
   [/\bb\.?\s?sc\b|bachelor of science/, 'B.Sc', 5],
-  [/\bb\.\s?a\.?(?=[\s,(]|$)|\bba\s+(?:in\s+)?(?:english|economics|psychology|history|sociology|political|hindi|literature)|bachelor of arts/, 'BA', 5],
+  [/\bb\.\s?a\.?(?=[\s,(]|$)|\bba\s*\(?\s*hons?\b|\bba\s*\(?\s*(?:in\s+)?(?:english|economics|psychology|history|sociology|political|hindi|literature)|bachelor of arts/, 'BA', 5],
   [/\bdiploma\b|polytechnic/, 'Diploma', 4],
   [/\b12th\b|\bxii\b|\bhsc\b|higher secondary|\bclass 12\b|\bpuc\b|\bintermediate\b(?!.*\bca\b)/, '12th', 3],
   [/\b10th\b|\bssc\b|matriculation|\bclass 10\b|\bsslc\b/, '10th', 2],
