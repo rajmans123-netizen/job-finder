@@ -485,7 +485,7 @@ export function readResume(text, now = new Date()) {
   // nothing written as a job title: what their skills point to, then what their degree usually leads to
   if (!picked.length) picked = [...new Set([fromSkills[0], ...(early ? fromEdu : [])].filter(Boolean))].slice(0, 2);
   if (!picked.length && fromEdu.length) picked = fromEdu.slice(0, 1);
-  const also = [...new Set([...(early ? fromEdu : []), ...picked.flatMap(p => byTitle(p)?.also || []), ...titles.slice(0, 5).map(t => t.title), ...fromSkills, ...(early ? [] : fromEdu)])].filter(t => !picked.includes(t)).slice(0, 8);
+  const also = [...new Set([...(early ? fromEdu : []), ...picked.flatMap(p => byTitle(p)?.also || []), ...titles.slice(0, 5).map(t => t.title), ...fromSkills])].filter(t => !picked.includes(t)).slice(0, 8);
   // the skills to search on their own: specific ones first, the everyday ones only if nothing else
   const GENERIC = ['Excel', 'MS Office', 'Typing', 'Data entry', 'Canva', 'Git', 'Agile', 'Jira', 'CRM'];
   const searchSkills = [...skills.filter(s => !GENERIC.includes(s)), ...skills.filter(s => GENERIC.includes(s))].slice(0, 3);
