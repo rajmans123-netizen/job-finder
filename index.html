@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Job Finder · jobs that fit your resume</title>
-<meta name="description" content="Pick your resume. It reads your role, skills, experience and city, then opens the right job searches on LinkedIn, Naukri, Indeed, Google Jobs and foundit, already filtered. Free, and your resume never leaves your phone.">
+<title>Job Finder · jobs that fit your CV</title>
+<meta name="description" content="Send your CV as a PDF or a photo. It reads your skills, experience and education and gives you job searches on LinkedIn, Naukri, Indeed and Google that are already done. Free, and your CV never leaves your phone.">
 <meta name="theme-color" content="#EEF6F2">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,6 +94,34 @@ details pre { white-space: pre-wrap; word-break: break-word; background: var(--c
 .foot { margin-top: 30px; text-align: center; font-size: 13.5px; color: var(--soft); line-height: 1.6; }
 .foot a { color: var(--go); font-weight: 700; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); z-index: 9; }
+/* summary rows */
+.sum { display: grid; gap: 0; }
+.sum .r { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line); }
+.sum .r:first-child { border-top: 0; padding-top: 2px; }
+.sum .k { font-size: 13px; font-weight: 700; color: var(--soft); padding-top: 3px; }
+.sum .v { font-weight: 700; font-size: 15px; line-height: 1.4; min-width: 0; }
+.sum .v small { display: block; font-weight: 600; font-size: 12.5px; color: var(--soft); margin-top: 2px; }
+.sum .v.miss { color: var(--soft); font-weight: 600; }
+.sum select { height: 42px; font-size: 15px; }
+.chip.sk { padding: 6px 11px; font-size: 13.5px; }
+/* the filter */
+.filter { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; border: 2px solid var(--gobg); }
+.filter .in { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.filter label.fl { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 13px; background: #fff; padding: 0 12px; min-height: 50px; }
+.filter label.fl:focus-within { border-color: var(--go); box-shadow: 0 0 0 4px var(--gobg); }
+.filter label.fl svg { width: 18px; height: 18px; color: var(--soft); flex: none; }
+.filter label.fl input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; height: 46px; }
+.filter .go { width: 100%; min-height: 50px; border: 0; border-radius: 13px; background: var(--go); color: #fff; font: 800 16px/1 'Sora', sans-serif; }
+.filter .ideas { margin-top: 10px; }
+.opts { display: grid; gap: 10px; margin: 0 0 12px; }
+.active { display: flex; align-items: center; gap: 10px; justify-content: space-between; background: var(--gobg); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+.active button { border: 0; background: var(--card); border-radius: 10px; min-height: 36px; padding: 0 12px; font-weight: 800; font-size: 13.5px; }
+.job .top.skill { background: #0E1A16; }
+.or2 { display: flex; gap: 8px; margin-top: 8px; }
+.or2 label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 14.5px; cursor: pointer; }
+.or2 svg { width: 18px; height: 18px; color: var(--go); }
+.bar { height: 6px; border-radius: 99px; background: var(--gobg); overflow: hidden; margin-top: 8px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--go); transition: width .3s; }
 @media (max-width: 380px) { h1 { font-size: 30px; } .seg button { font-size: 12.5px; } .site { padding: 0 10px; gap: 8px; font-size: 14.5px; } }
 @media (max-width: 340px) { .sites { grid-template-columns: 1fr; } }
 </style>
@@ -103,72 +131,60 @@ details pre { white-space: pre-wrap; word-break: break-word; background: var(--c
   <div class="brand"><img src="icon.svg" alt=""><b>Job Finder</b></div>
 
   <section id="start">
-    <h1>Find jobs that fit your resume</h1>
-    <p class="sub">Pick your resume. It reads your role, skills, experience and city, then opens the right job searches on LinkedIn, Naukri, Indeed and Google, already filtered.</p>
-    <label class="big" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Choose your resume</label>
-    <input id="file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
-    <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>PDF or Word. Read on your phone, never uploaded.</p>
-    <p class="safe" style="margin-top:4px">No file? <button class="link" id="showPaste" type="button">Paste the text</button> or <button class="link" id="typeRole" type="button">just type your role</button></p>
+    <h1>Find jobs that fit your CV</h1>
+    <p class="sub">Send your CV as a PDF or a photo. It reads your skills, experience and education, and gives you job searches on LinkedIn, Naukri, Indeed and Google that are already done for you.</p>
+    <label class="big" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Choose your CV</label>
+    <input id="file" type="file" multiple accept=".pdf,.docx,.txt,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+    <div class="or2"><label for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Take a photo of it</label></div>
+    <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+    <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>PDF, Word or photos. Read on your phone, never uploaded.</p>
+    <p class="safe" style="margin-top:4px">No CV? <button class="link" id="showPaste" type="button">Paste the text</button> or <button class="link" id="typeRole" type="button">just search a job</button></p>
     <div class="paste" id="pasteBox" hidden>
-      <textarea id="pasteText" placeholder="Paste your whole resume here…"></textarea>
+      <textarea id="pasteText" placeholder="Paste your whole CV here…"></textarea>
       <div class="row"><button class="solid" id="readPaste" type="button">Read it</button></div>
     </div>
-    <div id="reading" class="reading" hidden><div class="spin"></div><span id="readingText">Reading your resume…</span></div>
+    <div id="reading" class="reading" hidden><div class="spin"></div><div style="flex:1"><span id="readingText">Reading your CV…</span><div class="bar" id="bar" hidden><i id="barFill"></i></div></div></div>
     <div id="startMsg" class="msg" hidden></div>
     <div class="how">
-      <div><i>1</i><span><b>It reads your resume</b><p>Your job title, the skills you list, how long you've worked and your city.</p></span></div>
-      <div><i>2</i><span><b>You check what it found</b><p>Add titles it suggests, like "MIS Executive" for a data analyst. Pick remote, and how new the jobs should be.</p></span></div>
-      <div><i>3</i><span><b>Tap a job site</b><p>LinkedIn, Naukri, Indeed, Google Jobs and foundit open with your search already filled and filtered.</p></span></div>
+      <div><i>1</i><span><b>Send your CV</b><p>A PDF, a Word file, or photos of the pages. Two-page CVs work too: pick both photos.</p></span></div>
+      <div><i>2</i><span><b>It reads it</b><p>Your skills, the jobs you've done, how many years, your degree and your city.</p></span></div>
+      <div><i>3</i><span><b>Your searches are ready</b><p>Tap LinkedIn, Naukri, Indeed, Google or foundit. Each opens with the search already done. Want something else? Type the job and the place.</p></span></div>
     </div>
   </section>
 
   <section id="result" hidden>
-    <h2 id="readHead">What it read from your resume</h2>
-    <div class="card">
-      <div class="part">
-        <span class="lbl">Jobs to search <small id="titleNote"></small></span>
-        <div class="chips" id="titles"></div>
-        <div class="note" id="alsoLbl">Also try:</div>
-        <div class="chips" id="also" style="margin-top:6px"></div>
-        <form class="field" id="addForm"><input id="addInput" placeholder="Add a job title" autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>
-      </div>
-      <div class="part">
-        <div class="two">
-          <div><span class="lbl">Experience</span><select id="years"></select></div>
-          <div><span class="lbl">City</span><select id="city"></select></div>
-        </div>
-        <p class="note" id="yearsNote"></p>
-        <label class="check"><input type="checkbox" id="remote"> Remote / work from home only</label>
-      </div>
-      <div class="part">
-        <span class="lbl">Posted in the last</span>
-        <div class="seg" id="age"><button type="button" data-v="1">24 hours</button><button type="button" data-v="3">3 days</button><button type="button" data-v="7">Week</button><button type="button" data-v="any">Any time</button></div>
-      </div>
-      <div class="part" id="skillsPart">
-        <span class="lbl">Your skills <small>tap up to 2 to narrow the search</small></span>
-        <div class="chips" id="skills"></div>
-      </div>
-    </div>
+    <h2 id="readHead">From your CV</h2>
+    <div class="card sum" id="sum"></div>
 
-    <h2>Your job searches</h2>
+    <h2>Want a specific job?</h2>
+    <form class="filter" id="filter">
+      <div class="in">
+        <label class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><input id="fJob" list="jobList" placeholder="Job you want" autocomplete="off" enterkeyhint="next"></label>
+        <label class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="fPlace" list="placeList" placeholder="City or town, or Remote" autocomplete="off" enterkeyhint="search"></label>
+        <button class="go" type="submit">Search this job</button>
+      </div>
+      <div class="ideas" id="ideasBox"><div class="note" style="margin:0 0 6px">Ideas from your CV:</div><div class="chips" id="ideas"></div></div>
+      <datalist id="jobList"></datalist><datalist id="placeList"></datalist>
+    </form>
+
+    <h2 id="jobsHead">Jobs already searched for you</h2>
+    <div class="opts">
+      <div class="seg" id="age"><button type="button" data-v="1">24 hours</button><button type="button" data-v="3">3 days</button><button type="button" data-v="7">Week</button><button type="button" data-v="any">Any time</button></div>
+      <label class="check" style="margin:0"><input type="checkbox" id="remote"> Remote / work from home only</label>
+    </div>
+    <div id="active" class="active" hidden></div>
     <div id="jobs"></div>
-    <div class="tip"><i>✓</i><span><b>Open these every morning.</b> With "24 hours" on, you only see new posts, so you can be one of the first to apply.</span></div>
-
-    <h2>Paste into any job site</h2>
-    <div class="card">
-      <div class="copybox"><code id="bool"></code><button class="solid" id="copy" type="button">Copy</button></div>
-      <p class="note">Works in the search box on LinkedIn and Naukri, and in Google.</p>
-    </div>
+    <div class="tip"><i>✓</i><span><b>Open these every morning.</b> With "24 hours" on, you only see new jobs, so you can be one of the first to apply.</span></div>
 
     <div class="row" style="margin-top:18px">
       <button class="ghostbtn" id="share" type="button">Send to a friend who's job hunting</button>
       <button class="ghostbtn" id="again" type="button">Start again</button>
     </div>
-    <p class="note" id="savedNote">Saved on this phone, so your searches are here tomorrow. Your resume itself isn't kept.</p>
+    <p class="note" id="savedNote">Saved on this phone, so your searches are here tomorrow. Your CV itself isn't kept.</p>
     <details id="rawBox" hidden><summary>See the text it read</summary><pre id="raw"></pre></details>
   </section>
 
-  <p class="foot">Free. Your resume is read on this phone and never uploaded.<br>Made by <a href="https://www.instagram.com/raj_triess/" target="_blank" rel="noopener">@raj_triess</a> · <a href="https://rajmans123-netizen.github.io/" target="_blank" rel="noopener">More free apps</a></p>
+  <p class="foot">Free. Your CV is read on this phone and never uploaded.<br>Made by <a href="https://www.instagram.com/raj_triess/" target="_blank" rel="noopener">@raj_triess</a> · <a href="https://rajmans123-netizen.github.io/" target="_blank" rel="noopener">More free apps</a></p>
 </div>
 <div class="toast" id="toast" hidden></div>
 <script type="module" src="app.js"></script>

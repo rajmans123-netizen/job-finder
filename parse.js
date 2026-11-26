@@ -5,7 +5,7 @@
 const T = (title, syn = [], also = []) => ({ title, syn: [title.toLowerCase(), ...syn], also });
 export const TITLES = [
   // software and IT
-  T('Software Engineer', ['software developer', 'software development engineer', 'sde', 'programmer', 'application developer', 'associate software engineer', 'senior software engineer', 'software engineer trainee', 'graduate engineer trainee it'], ['Backend Developer', 'Full Stack Developer']),
+  T('Software Engineer', ['software developer', 'software development engineer', 'sde', 'programmer', 'application developer', 'associate software engineer', 'senior software engineer', 'software engineer trainee'], ['Backend Developer', 'Full Stack Developer']),
   T('Frontend Developer', ['front end developer', 'front end engineer', 'frontend engineer', 'ui developer'], ['React Developer', 'Full Stack Developer', 'Web Developer']),
   T('React Developer', ['react js developer', 'reactjs developer', 'react.js developer'], ['Frontend Developer', 'Full Stack Developer']),
   T('Angular Developer', ['angular js developer', 'angularjs developer'], ['Frontend Developer', 'Full Stack Developer']),
@@ -87,7 +87,9 @@ export const TITLES = [
   T('Front Office Executive', ['receptionist', 'front desk executive', 'front office assistant', 'guest relations executive', 'guest service associate'], ['Admin Executive', 'Receptionist']),
   T('Executive Assistant', ['personal assistant', 'executive secretary', 'secretary to director'], ['Admin Executive']),
   // engineering and manufacturing
-  T('Mechanical Engineer', ['mechanical engineering trainee', 'graduate engineer trainee mechanical', 'get mechanical'], ['Design Engineer', 'Production Engineer', 'Maintenance Engineer']),
+  T('Graduate Engineer Trainee', ['graduate trainee engineer', 'engineer trainee', 'trainee engineer', 'diploma engineer trainee', 'graduate apprentice trainee'], ['Trainee Engineer', 'Diploma Engineer Trainee']),
+  T('Management Trainee', ['management trainee', 'business trainee'], ['Business Development Executive', 'Business Analyst']),
+  T('Mechanical Engineer', ['mechanical engineering trainee'], ['Design Engineer', 'Production Engineer', 'Maintenance Engineer']),
   T('Design Engineer', ['mechanical design engineer', 'cad engineer', 'product design engineer', 'cae engineer'], ['Mechanical Engineer', 'CAD Engineer']),
   T('Production Engineer', ['manufacturing engineer', 'production supervisor', 'shift engineer', 'production executive'], ['Mechanical Engineer', 'Process Engineer']),
   T('Maintenance Engineer', ['maintenance supervisor', 'maintenance executive', 'utility engineer'], ['Mechanical Engineer', 'Electrical Engineer']),
@@ -356,18 +358,138 @@ export function findCity(lines, secs) {
   return best && best[1] >= 1 ? best[0] : null;
 }
 
+// ---------- education: the highest degree, its subject and year
+const DEG = [   // [pattern, short name, level]; a line takes its first match, so masters come before bachelors
+  [/\bph\.?\s?d\b|doctorate/, 'PhD', 7],
+  [/\bmba\b|\bpgdm\b|\bpgdbm\b|master of business administration/, 'MBA', 6],
+  [/\bm\.?\s?tech\b|\bm\.\s?e\.?(?=[\s,(]|$)|master of (?:technology|engineering)/, 'M.Tech', 6],
+  [/\bmca\b|master of computer applications?/, 'MCA', 6],
+  [/\bm\.?\s?pharm\b|\bpharm\.?\s?d\b/, 'M.Pharm', 6],
+  [/\bm\.?\s?sc\b|master of science/, 'M.Sc', 6],
+  [/\bm\.?\s?com\b|master of commerce/, 'M.Com', 6],
+  [/\bm\.?\s?des\b|master of design/, 'M.Des', 6],
+  [/\bllm\b|master of laws/, 'LLM', 6],
+  [/\bchartered accountant\b|\bca[\s-]*(?:final|inter(?:mediate)?)\b|\baca\b/, 'CA', 6],
+  [/\bcompany secretary\b|\bcs[\s-]*(?:executive|professional)\b|\bacs\b/, 'CS', 6],
+  [/\bm\.\s?a\.?(?=[\s,(]|$)|\bma\s+(?:in\s+)?(?:english|economics|psychology|history|sociology|political|hindi|journalism|education)|master of arts/, 'MA', 6],
+  [/\bb\.?\s?tech\b|\bb\.\s?e\.?(?=[\s,(]|$)|\bbe\s+(?:in\s+)?(?:computer|mechanical|civil|electrical|electronics|it\b|chemical|production|automobile|instrumentation|information)|bachelor of (?:technology|engineering)/, 'B.Tech', 5],
+  [/\bb\.?\s?arch\b|bachelor of architecture/, 'B.Arch', 5],
+  [/\bbca\b|bachelor of computer applications?/, 'BCA', 5],
+  [/\bb\.?\s?pharm\b|bachelor of pharmacy|\bd\.?\s?pharm\b/, 'B.Pharm', 5],
+  [/\bb\.?\s?sc\.?\s*\(?\s*nursing|\bgnm\b|general nursing/, 'B.Sc Nursing', 5],
+  [/\bbpt\b|bachelor of physiotherapy/, 'BPT', 5],
+  [/\bb\.?\s?des\b|bachelor of design/, 'B.Des', 5],
+  [/\bllb\b|\bll\.b\b|bachelor of laws/, 'LLB', 5],
+  [/\bbhm\b|\bbhmct\b|hotel management|hospitality management/, 'Hotel Management', 5],
+  [/\bb\.?\s?ed\b|bachelor of education|\bd\.?\s?el\.?\s?ed\b/, 'B.Ed', 5],
+  [/\bbba\b|\bbbm\b|\bbms\b|bachelor of (?:business|management)/, 'BBA', 5],
+  [/\bbaf\b|\bbfm\b|\bbbi\b|\bb\.?\s?com\b|bachelor of commerce/, 'B.Com', 5],
+  [/\bbmm\b|\bbjmc\b|\bbamc\b|bachelor of mass|mass (?:media|communication)|journalism/, 'BMM', 5],
+  [/\bb\.?\s?sc\b|bachelor of science/, 'B.Sc', 5],
+  [/\bb\.\s?a\.?(?=[\s,(]|$)|\bba\s+(?:in\s+)?(?:english|economics|psychology|history|sociology|political|hindi|literature)|bachelor of arts/, 'BA', 5],
+  [/\bdiploma\b|polytechnic/, 'Diploma', 4],
+  [/\b12th\b|\bxii\b|\bhsc\b|higher secondary|\bclass 12\b|\bpuc\b|\bintermediate\b(?!.*\bca\b)/, '12th', 3],
+  [/\b10th\b|\bssc\b|matriculation|\bclass 10\b|\bsslc\b/, '10th', 2],
+];
+const FIELD = [
+  [/computer|\bcse\b|\bc\.s\.e\b|information technology|\bi\.?t\b(?!\s*(?:support|services|company))|software|data science|artificial intelligence|\bai\s*(?:&|and)\s*ml\b/, 'Computer Science', 'cs'],
+  [/electronics|\bece\b|\be\s?&\s?tc\b|\bentc\b|telecommunication/, 'Electronics', 'ece'],
+  [/electrical|\beee\b/, 'Electrical', 'eee'],
+  [/mechanical|automobile|production|mechatronics|industrial engineering/, 'Mechanical', 'mech'],
+  [/\bcivil\b|construction|structural/, 'Civil', 'civil'],
+  [/chemical|petroleum|petrochemical/, 'Chemical', 'chem'],
+  [/business analytics|data analytics/, 'Analytics', 'analytics'],
+  [/marketing/, 'Marketing', 'mkt'],
+  [/finance|banking|accounting|accountancy|taxation|financial/, 'Finance', 'fin'],
+  [/human resource|\bhr\b|\bhrm\b|personnel/, 'HR', 'hr'],
+  [/operations|supply chain|logistics/, 'Operations', 'ops'],
+  [/english|literature/, 'English', 'eng'],
+  [/journalism|mass (?:media|communication)/, 'Mass Media', 'media'],
+  [/economics/, 'Economics', 'econ'],
+  [/psychology/, 'Psychology', 'psych'],
+  [/microbiology|biotechnology|biotech|biochemistry|life sciences?|zoology|botany|chemistry|genetics/, 'Life Sciences', 'bio'],
+  [/physics|mathematics|\bmaths?\b|statistics/, 'Maths', 'math'],
+  [/fashion|textile|apparel/, 'Fashion', 'fashion'],
+  [/interior/, 'Interior Design', 'interior'],
+  [/graphic|communication design|visual|\bux\b|\bui\b|product design|animation/, 'Design', 'design'],
+];
+export function findEducation(lines, secs, now = new Date()) {
+  const hasEdu = secs.includes('edu'), found = [];
+  lines.forEach((l, i) => {
+    if (hasEdu && secs[i] !== 'edu' && secs[i] !== 'top') return;   // with an education heading, degrees elsewhere are usually job text
+    const low = l.toLowerCase(), d = DEG.find(([re]) => re.test(low));
+    if (!d) return;
+    const hit = low.match(d[0])[0].trim(), shown = /^[a-z]{3,5}$/.test(hit) ? hit.toUpperCase() : d[1];   // "BMS" stays BMS, not the group name
+    const next = (lines[i + 1] || '').toLowerCase(), nextIsDeg = DEG.some(([re]) => re.test(next)), both = nextIsDeg ? low : low + ' ' + next;
+    const f = FIELD.find(([re]) => re.test(both));
+    const years = (both.match(/\b(?:19|20)\d{2}\b/g) || []).map(Number).filter(y => y <= now.getFullYear() + 6);
+    const year = years.length ? Math.max(...years) : null;
+    const pursuing = (year != null && year > now.getFullYear()) || /pursuing|expected|ongoing|present|currently|final[\s-]*year|appearing/.test(both);
+    found.push({ degree: d[1], shown, level: d[2], field: f ? f[1] : null, fk: f ? f[2] : null, year, pursuing, i });
+  });
+  if (!found.length) return null;
+  found.sort((a, b) => b.level - a.level || (b.year || 0) - (a.year || 0) || a.i - b.i);
+  const e = found[0];
+  // a B.Tech line can be followed by a CA: both kept, the higher shown
+  const label = (e.shown || e.degree) + (e.field && !['B.Sc Nursing', 'B.Pharm', 'M.Pharm', 'BPT', 'LLB', 'LLM', 'CA', 'CS', 'B.Arch', 'Hotel Management', 'BMM'].includes(e.degree) ? ', ' + e.field : '');
+  return { ...e, label, all: found.map(x => x.degree) };
+}
+// jobs a fresh graduate of that degree usually applies for
+export function eduTitles(e) {
+  if (!e) return [];
+  const d = e.degree, f = e.fk;
+  if (['B.Tech', 'M.Tech', 'Diploma'].includes(d)) {
+    const dip = d === 'Diploma';
+    return ({ cs: dip ? ['IT Support Engineer', 'Web Developer'] : ['Software Engineer', 'Graduate Engineer Trainee', 'Data Analyst'],
+      ece: ['Electronics Engineer', 'Graduate Engineer Trainee', 'Service Engineer'], eee: ['Electrical Engineer', 'Graduate Engineer Trainee', 'Maintenance Engineer'],
+      mech: dip ? ['Production Engineer', 'Maintenance Engineer', 'Quality Engineer'] : ['Graduate Engineer Trainee', 'Mechanical Engineer', 'Design Engineer', 'Production Engineer'],
+      civil: dip ? ['Civil Engineer', 'Draftsman'] : ['Civil Engineer', 'Quantity Surveyor', 'Graduate Engineer Trainee'], chem: ['Chemical Engineer', 'Process Engineer', 'Graduate Engineer Trainee'] }[f]
+      || (dip ? ['Graduate Engineer Trainee', 'Service Engineer'] : ['Graduate Engineer Trainee', 'Software Engineer']));
+  }
+  if (['BCA', 'MCA'].includes(d) || (['B.Sc', 'M.Sc'].includes(d) && f === 'cs')) return ['Software Engineer', 'Web Developer', 'IT Support Engineer'];
+  if (d === 'CA') return ['Chartered Accountant', 'Audit Associate', 'Financial Analyst'];
+  if (d === 'CS') return ['Company Secretary', 'Legal Associate'];
+  if (['B.Com', 'M.Com'].includes(d)) return ['Accountant', 'Audit Associate', 'Financial Analyst', 'Back Office Executive'];
+  if (d === 'MBA') return ({ mkt: ['Marketing Executive', 'Business Development Executive', 'Digital Marketing Executive'], fin: ['Financial Analyst', 'Relationship Manager', 'Loan Officer'],
+    hr: ['HR Executive', 'Recruiter'], ops: ['Operations Executive', 'Supply Chain Executive', 'Procurement Executive'], analytics: ['Business Analyst', 'Data Analyst'] }[f]
+    || ['Management Trainee', 'Business Analyst', 'Business Development Executive']);
+  if (d === 'BBA') return ({ mkt: ['Marketing Executive', 'Business Development Executive'], fin: ['Financial Analyst', 'Accountant'], hr: ['HR Executive', 'Recruiter'] }[f]
+    || ['Business Development Executive', 'Marketing Executive', 'Operations Executive']);
+  if (d === 'BMM' || f === 'media') return ['Content Writer', 'Social Media Manager', 'Video Editor'];
+  if (['BA', 'MA'].includes(d)) return ({ eng: ['Content Writer', 'Teacher', 'Customer Support Executive'], econ: ['Research Associate', 'Data Analyst', 'Business Analyst'], psych: ['Counsellor', 'HR Executive', 'Recruiter'] }[f]
+    || ['Customer Support Executive', 'Back Office Executive', 'Content Writer']);
+  if (d === 'B.Sc Nursing') return ['Staff Nurse'];
+  if (['B.Pharm', 'M.Pharm'].includes(d)) return ['Pharmacist', 'Drug Safety Associate', 'Medical Representative', 'Medical Coder'];
+  if (['B.Sc', 'M.Sc'].includes(d)) return ({ bio: ['Lab Technician', 'Drug Safety Associate', 'Clinical Research Associate', 'Medical Coder'], math: ['Data Analyst', 'Teacher'] }[f] || ['Lab Technician', 'Data Analyst', 'Teacher']);
+  if (['B.Des', 'M.Des'].includes(d)) return ({ fashion: ['Fashion Designer', 'Merchandiser'], interior: ['Interior Designer'] }[f] || ['UI/UX Designer', 'Graphic Designer']);
+  if (d === 'B.Arch') return ['Architect', 'Interior Designer'];
+  if (['LLB', 'LLM'].includes(d)) return ['Legal Associate', 'Company Secretary'];
+  if (d === 'Hotel Management') return ['Hospitality Executive', 'Front Office Executive', 'Chef'];
+  if (d === 'B.Ed') return ['Teacher'];
+  if (d === 'BPT') return ['Physiotherapist'];
+  if (d === 'PhD') return ['Research Associate'];
+  if (d === '12th' || d === '10th') return ['Customer Support Executive', 'Back Office Executive', 'Telecaller', 'Store Manager'];
+  return [];
+}
+
 // ---------- the whole read
 export function readResume(text, now = new Date()) {
   const lines = normalise(text).split('\n').filter(Boolean), secs = lineSections(lines);
-  const titles = findTitles(lines, secs), skills = findSkills(lines, secs), exp = findYears(lines, secs, now), city = findCity(lines, secs);
+  const titles = findTitles(lines, secs), skills = findSkills(lines, secs), exp = findYears(lines, secs, now), city = findCity(lines, secs), education = findEducation(lines, secs, now);
+  const fromEdu = eduTitles(education), early = exp.years == null || exp.years <= 1;
   const top = titles[0]?.score || 0;
   let picked = titles.filter(t => t.score >= Math.max(3, top * 0.5)).slice(0, 2).map(t => t.title);
   if (!picked.length && titles[0] && titles[0].score >= 2) picked = [titles[0].title];
   const fromSkills = [...new Set(skills.filter(s => s !== 'Excel').map(s => SKILL_TITLE[s]).filter(Boolean))];
-  if (!picked.length && !fromSkills.length && skills.includes('Excel')) fromSkills.push(SKILL_TITLE.Excel);   // Excel is on every resume: only a last guess
-  if (!picked.length && fromSkills.length) picked = [fromSkills[0]];
-  const also = [...new Set([...picked.flatMap(p => byTitle(p)?.also || []), ...titles.slice(0, 5).map(t => t.title), ...fromSkills])].filter(t => !picked.includes(t)).slice(0, 6);
-  return { titles: picked, also, found: titles, skills: skills.slice(0, 12), years: exp.years, months: exp.months, yearsFrom: exp.from, city, chars: lines.join(' ').length };
+  if (!picked.length && !fromSkills.length && !fromEdu.length && skills.includes('Excel')) fromSkills.push(SKILL_TITLE.Excel);   // Excel is on every resume: only a last guess
+  // nothing written as a job title: what their skills point to, then what their degree usually leads to
+  if (!picked.length) picked = [...new Set([fromSkills[0], ...(early ? fromEdu : [])].filter(Boolean))].slice(0, 2);
+  if (!picked.length && fromEdu.length) picked = fromEdu.slice(0, 1);
+  const also = [...new Set([...(early ? fromEdu : []), ...picked.flatMap(p => byTitle(p)?.also || []), ...titles.slice(0, 5).map(t => t.title), ...fromSkills, ...(early ? [] : fromEdu)])].filter(t => !picked.includes(t)).slice(0, 8);
+  // the skills to search on their own: specific ones first, the everyday ones only if nothing else
+  const GENERIC = ['Excel', 'MS Office', 'Typing', 'Data entry', 'Canva', 'Git', 'Agile', 'Jira', 'CRM'];
+  const searchSkills = [...skills.filter(s => !GENERIC.includes(s)), ...skills.filter(s => GENERIC.includes(s))].slice(0, 3);
+  return { titles: picked, also, found: titles, skills: skills.slice(0, 12), searchSkills, years: exp.years, months: exp.months, yearsFrom: exp.from, city, education, eduTitles: fromEdu, chars: lines.join(' ').length };
 }
 
 // ---------- job-site searches (links only: every site does its own search, and nothing about the resume is sent)
@@ -375,30 +497,44 @@ export const AGES = { '1': { li: 'r86400', days: 1 }, '3': { li: 'r259200', days
 const slug = s => s.toLowerCase().replace(/\+/g, 'p').replace(/#/g, 'sharp').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function liLevels(y) { if (y == null) return ''; if (y < 1) return '1,2'; if (y < 3) return '2,3'; if (y < 7) return '3,4'; if (y < 13) return '4'; return '4,5'; }
 export function cityInfo(name) { return CITIES.find(c => c.name === name) || null; }
-export function searchLinks({ title, city = null, remote = false, years = null, age = '7', skills = [] }) {
-  const q = [title, ...skills].join(' '), c = remote ? null : cityInfo(city), a = AGES[age] || AGES['7'], y = years == null ? null : Math.floor(years);
-  const enc = encodeURIComponent, out = [];
-  // LinkedIn
-  const li = new URLSearchParams({ keywords: q, location: c ? c.li : 'India' });
+// what someone types as a location: a known city (or one of its areas), "remote", "anywhere", or any other town as typed
+export function place(text) {
+  const t = String(text || '').trim().replace(/\s+/g, ' ');
+  if (!t || /^(?:anywhere|all india|india|any|pan india)(?: in india)?$/i.test(t)) return null;
+  if (/^(?:remote|work from home|wfh|home)$/i.test(t)) return { remote: true, name: 'Remote' };
+  const low = t.toLowerCase().replace(/,.*$/, '').trim();
+  const c = CITIES.find(c => c.words.includes(low));
+  if (c) return c;
+  const name = low.replace(/\b[a-z]/g, ch => ch.toUpperCase());
+  return { name, li: name + ', India', naukri: slug(low) };
+}
+// one search per job site. `title` searches that job; `skills` alone searches any job asking for those skills
+export function searchLinks({ title = '', skills = [], city = null, remote = false, years = null, age = '7' }) {
+  const c = remote ? null : (city && typeof city === 'object' ? (city.remote ? null : city) : cityInfo(city) || (city ? place(city) : null));
+  remote = remote || !!(city && city.remote);
+  const a = AGES[age] || AGES['7'], y = years == null ? null : Math.floor(years), out = [];
+  const byTitle = !!title, qt = s => (/\s/.test(s) ? `"${s}"` : s);
+  // LinkedIn: a skills search is "A OR B OR C"
+  const li = new URLSearchParams({ keywords: byTitle ? title : skills.map(qt).join(' OR '), location: c ? c.li : 'India' });
   if (a.li) li.set('f_TPR', a.li);
   if (liLevels(y)) li.set('f_E', liLevels(y));
   if (remote) li.set('f_WT', '2');
   out.push({ site: 'LinkedIn', key: 'li', url: 'https://www.linkedin.com/jobs/search/?' + li.toString() });
-  // Naukri
-  const nk = new URLSearchParams({ k: q.toLowerCase() });
+  // Naukri: comma-separated keywords match any of them
+  const nq = (byTitle ? title : skills.join(', ')).toLowerCase(), nk = new URLSearchParams({ k: nq });
   if (c) nk.set('l', c.naukri.replace(/-/g, ' '));
   if (y != null) nk.set('experience', String(Math.min(y, 30)));
   if (a.days) nk.set('jobAge', String(a.days));
   if (remote) nk.set('wfhType', '2');
-  out.push({ site: 'Naukri', key: 'nk', url: `https://www.naukri.com/${slug(q)}-jobs${c ? '-in-' + c.naukri : ''}?` + nk.toString() });
+  out.push({ site: 'Naukri', key: 'nk', url: `https://www.naukri.com/${slug(nq)}-jobs${c ? '-in-' + c.naukri : ''}?` + nk.toString() });
   // Indeed
-  const ind = new URLSearchParams({ q, l: remote ? 'Remote' : c ? c.name : 'India' });
+  const ind = new URLSearchParams({ q: byTitle ? title : skills.map(qt).join(' OR '), l: remote ? 'Remote' : c ? c.name : 'India' });
   if (a.days) ind.set('fromage', String(a.days));
   out.push({ site: 'Indeed', key: 'in', url: 'https://in.indeed.com/jobs?' + ind.toString() });
   // Google's own jobs search, which also pulls from company career pages
-  out.push({ site: 'Google', key: 'gj', url: 'https://www.google.com/search?' + new URLSearchParams({ q: `${q} jobs ${remote ? 'remote India' : c ? 'in ' + c.name : 'in India'}`, udm: '8' }).toString() });
+  out.push({ site: 'Google', key: 'gj', url: 'https://www.google.com/search?' + new URLSearchParams({ q: `${byTitle ? title : skills.join(' ')} jobs ${remote ? 'remote India' : c ? 'in ' + c.name : 'in India'}`, udm: '8' }).toString() });
   // foundit
-  const fi = new URLSearchParams({ query: q });
+  const fi = new URLSearchParams({ query: byTitle ? title : skills.join(', ') });
   if (c) fi.set('locations', c.name);
   if (y != null) fi.set('experienceRanges', `${y}~${y}`);
   out.push({ site: 'foundit', key: 'fi', url: 'https://www.foundit.in/srp/results?' + fi.toString() });
