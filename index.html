@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Finder · jobs that fit your resume</title>
+<meta name="description" content="Pick your resume. It reads your role, skills, experience and city, then opens the right job searches on LinkedIn, Naukri, Indeed, Google Jobs and foundit, already filtered. Free, and your resume never leaves your phone.">
+<meta name="theme-color" content="#EEF6F2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Offer-letter green on a soft mint page; white cards; each job site keeps its own colour dot. */
+:root { --bg: #EEF6F2; --card: #FFFFFF; --ink: #0E1A16; --soft: #56655F; --line: #D8E5DE; --go: #0B7A5C; --gobg: #DDF3EA; --godark: #075E47;
+  --amb: #9A5B00; --ambbg: #FFF3D6; --shadow: 0 1px 2px rgba(14,26,22,.06), 0 10px 28px rgba(14,26,22,.08); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, label[for], .site { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 36px; height: 36px; flex: none; }
+.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+h1 { margin: 18px 0 6px; font: 800 34px/1.06 'Sora', sans-serif; letter-spacing: -.035em; }
+.sub { margin: 0; color: var(--soft); font-size: 15.5px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; margin-top: 18px; border-radius: 16px; border: 0; background: var(--go); color: #fff; font: 800 18px/1 'Sora', sans-serif; box-shadow: 0 8px 20px rgba(11,122,92,.28); }
+.big:active { transform: scale(.985); }
+.big svg { width: 22px; height: 22px; }
+.safe { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 0; font-size: 13.5px; color: var(--soft); }
+.safe svg { width: 16px; height: 16px; color: var(--go); flex: none; }
+.link { background: none; border: 0; padding: 0; color: var(--go); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.paste { margin-top: 14px; }
+.paste textarea { width: 100%; min-height: 150px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); font-size: 15px; line-height: 1.45; resize: vertical; outline: none; }
+.paste textarea:focus, .field:focus-within { border-color: var(--go); box-shadow: 0 0 0 4px var(--gobg); }
+.ghostbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 800; font-size: 15px; }
+.solid { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 13px; border: 0; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.how { margin-top: 26px; display: grid; gap: 10px; }
+.how div { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
+.how i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--gobg); color: var(--go); font: 800 15px/1 'Sora', sans-serif; font-style: normal; }
+.how b { display: block; font-size: 15px; } .how p { margin: 2px 0 0; color: var(--soft); font-size: 14px; line-height: 1.4; }
+.msg { margin-top: 14px; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; line-height: 1.45; background: var(--ambbg); color: #5a3a00; border: 1px solid #f0dca0; }
+.reading { margin-top: 18px; display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); font-weight: 700; }
+.spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--gobg); border-top-color: var(--go); animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+h2 { margin: 26px 0 8px; font: 800 12.5px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; }
+.card + .card { margin-top: 12px; }
+.lbl { display: block; font-weight: 800; font-size: 14.5px; margin: 0 0 8px; }
+.lbl small { font-weight: 600; color: var(--soft); font-size: 13px; }
+.part + .part { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; padding: 7px 13px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.chip.on { background: var(--go); border-color: var(--go); color: #fff; }
+.chip.add::before { content: '+'; font-weight: 800; color: var(--go); }
+.chip.on .x { opacity: .8; font-weight: 800; }
+.note { margin: 8px 0 0; font-size: 13px; color: var(--soft); line-height: 1.4; }
+.note.warn { color: var(--amb); font-weight: 700; }
+.field { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); padding: 4px 4px 4px 12px; margin-top: 10px; }
+.field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 15px; height: 40px; }
+.field button { border: 0; border-radius: 10px; background: var(--ink); color: #fff; height: 40px; padding: 0 14px; font-weight: 800; font-size: 14px; }
+select { width: 100%; height: 48px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); padding: 0 12px; font-size: 15.5px; font-weight: 700; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2356655F' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; font-size: 14.5px; }
+.check input { width: 22px; height: 22px; accent-color: var(--go); }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #E6EEEA; border-radius: 13px; padding: 4px; }
+.seg button { border: 0; background: transparent; border-radius: 10px; min-height: 40px; font-weight: 700; font-size: 13.5px; color: var(--soft); padding: 0 4px; }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(14,26,22,.12); }
+/* the searches */
+.job { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+.job + .job { margin-top: 12px; }
+.job .top { background: var(--go); color: #fff; padding: 14px 16px 12px; }
+.job .top b { display: block; font: 800 22px/1.15 'Sora', sans-serif; letter-spacing: -.02em; }
+.job .top small { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; opacity: .9; }
+.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+.site { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); text-decoration: none; color: var(--ink); font-weight: 800; font-size: 15px; }
+.site:active { transform: scale(.98); }
+.site i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.site span { flex: 1; }
+.site svg { width: 16px; height: 16px; color: var(--soft); flex: none; }
+.site.wide { grid-column: 1 / -1; }
+.copybox { display: flex; gap: 8px; align-items: stretch; margin-top: 4px; }
+.copybox code { flex: 1; min-width: 0; background: #F3F7F5; border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; font: 600 13.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
+.tip { margin-top: 12px; display: grid; grid-template-columns: 34px 1fr; gap: 12px; background: var(--gobg); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+.tip i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--go); color: #fff; font-style: normal; font-weight: 800; }
+details { margin-top: 14px; font-size: 14px; color: var(--soft); }
+details summary { font-weight: 700; cursor: pointer; }
+details pre { white-space: pre-wrap; word-break: break-word; background: var(--card); border-radius: 12px; padding: 12px; font: 400 12.5px/1.45 ui-monospace, Menlo, monospace; max-height: 260px; overflow: auto; color: var(--ink); }
+.foot { margin-top: 30px; text-align: center; font-size: 13.5px; color: var(--soft); line-height: 1.6; }
+.foot a { color: var(--go); font-weight: 700; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); z-index: 9; }
+@media (max-width: 380px) { h1 { font-size: 30px; } .seg button { font-size: 12.5px; } .site { padding: 0 10px; gap: 8px; font-size: 14.5px; } }
+@media (max-width: 340px) { .sites { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="icon.svg" alt=""><b>Job Finder</b></div>
+
+  <section id="start">
+    <h1>Find jobs that fit your resume</h1>
+    <p class="sub">Pick your resume. It reads your role, skills, experience and city, then opens the right job searches on LinkedIn, Naukri, Indeed and Google, already filtered.</p>
+    <label class="big" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Choose your resume</label>
+    <input id="file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+    <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>PDF or Word. Read on your phone, never uploaded.</p>
+    <p class="safe" style="margin-top:4px">No file? <button class="link" id="showPaste" type="button">Paste the text</button> or <button class="link" id="typeRole" type="button">just type your role</button></p>
+    <div class="paste" id="pasteBox" hidden>
+      <textarea id="pasteText" placeholder="Paste your whole resume here…"></textarea>
+      <div class="row"><button class="solid" id="readPaste" type="button">Read it</button></div>
+    </div>
+    <div id="reading" class="reading" hidden><div class="spin"></div><span id="readingText">Reading your resume…</span></div>
+    <div id="startMsg" class="msg" hidden></div>
+    <div class="how">
+      <div><i>1</i><span><b>It reads your resume</b><p>Your job title, the skills you list, how long you've worked and your city.</p></span></div>
+      <div><i>2</i><span><b>You check what it found</b><p>Add titles it suggests, like "MIS Executive" for a data analyst. Pick remote, and how new the jobs should be.</p></span></div>
+      <div><i>3</i><span><b>Tap a job site</b><p>LinkedIn, Naukri, Indeed, Google Jobs and foundit open with your search already filled and filtered.</p></span></div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="readHead">What it read from your resume</h2>
+    <div class="card">
+      <div class="part">
+        <span class="lbl">Jobs to search <small id="titleNote"></small></span>
+        <div class="chips" id="titles"></div>
+        <div class="note" id="alsoLbl">Also try:</div>
+        <div class="chips" id="also" style="margin-top:6px"></div>
+        <form class="field" id="addForm"><input id="addInput" placeholder="Add a job title" autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>
+      </div>
+      <div class="part">
+        <div class="two">
+          <div><span class="lbl">Experience</span><select id="years"></select></div>
+          <div><span class="lbl">City</span><select id="city"></select></div>
+        </div>
+        <p class="note" id="yearsNote"></p>
+        <label class="check"><input type="checkbox" id="remote"> Remote / work from home only</label>
+      </div>
+      <div class="part">
+        <span class="lbl">Posted in the last</span>
+        <div class="seg" id="age"><button type="button" data-v="1">24 hours</button><button type="button" data-v="3">3 days</button><button type="button" data-v="7">Week</button><button type="button" data-v="any">Any time</button></div>
+      </div>
+      <div class="part" id="skillsPart">
+        <span class="lbl">Your skills <small>tap up to 2 to narrow the search</small></span>
+        <div class="chips" id="skills"></div>
+      </div>
+    </div>
+
+    <h2>Your job searches</h2>
+    <div id="jobs"></div>
+    <div class="tip"><i>✓</i><span><b>Open these every morning.</b> With "24 hours" on, you only see new posts, so you can be one of the first to apply.</span></div>
+
+    <h2>Paste into any job site</h2>
+    <div class="card">
+      <div class="copybox"><code id="bool"></code><button class="solid" id="copy" type="button">Copy</button></div>
+      <p class="note">Works in the search box on LinkedIn and Naukri, and in Google.</p>
+    </div>
+
+    <div class="row" style="margin-top:18px">
+      <button class="ghostbtn" id="share" type="button">Send to a friend who's job hunting</button>
+      <button class="ghostbtn" id="again" type="button">Start again</button>
+    </div>
+    <p class="note" id="savedNote">Saved on this phone, so your searches are here tomorrow. Your resume itself isn't kept.</p>
+    <details id="rawBox" hidden><summary>See the text it read</summary><pre id="raw"></pre></details>
+  </section>
+
+  <p class="foot">Free. Your resume is read on this phone and never uploaded.<br>Made by <a href="https://www.instagram.com/raj_triess/" target="_blank" rel="noopener">@raj_triess</a> · <a href="https://rajmans123-netizen.github.io/" target="_blank" rel="noopener">More free apps</a></p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
