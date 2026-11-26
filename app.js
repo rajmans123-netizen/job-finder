@@ -203,7 +203,7 @@ function runFilter(job, placeText) {
   S.filter = { job, placeText }; $('fJob').value = job; render();
   $('active').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-$('filter').onsubmit = e => { e.preventDefault(); $('fJob').blur(); $('fPlace').blur(); runFilter($('fJob').value, $('fPlace').value); };
+$('filter').onsubmit = e => { e.preventDefault(); jobCombo.close(); placeCombo.close(); $('fJob').blur(); $('fPlace').blur(); runFilter($('fJob').value, $('fPlace').value); };
 $('ideas').onclick = e => { const b = e.target.closest('[data-t]'); if (b) runFilter(b.dataset.t, $('fPlace').value); };
 $('active').onclick = e => { if (e.target.id === 'clearF') { S.filter = null; S.remote = false; $('fJob').value = ''; $('fPlace').value = ''; render(); } };
 $('age').onclick = e => {
@@ -217,8 +217,86 @@ $('share').onclick = async () => {
 };
 $('again').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} S = null; showMsg(''); $('result').hidden = true; $('start').hidden = false; $('again').hidden = true; $('fJob').value = ''; $('fPlace').value = ''; window.scrollTo({ top: 0 }); };
 
-$('jobList').innerHTML = TITLES.map(t => `<option value="${esc(t.title)}">`).join('');
-$('placeList').innerHTML = ['Remote', ...CITIES.map(c => c.name)].map(n => `<option value="${esc(n)}">`).join('');
+// ---------- the job and city dropdowns (the browser's own suggestion lists don't open on most phones, or inside Instagram)
+const POPULAR_JOBS = ['Software Engineer', 'Data Analyst', 'Accountant', 'Sales Executive', 'Customer Support Executive', 'HR Executive', 'Digital Marketing Executive',
+  'Business Analyst', 'Graphic Designer', 'Mechanical Engineer', 'Civil Engineer', 'Teacher', 'Content Writer', 'Operations Executive', 'Business Development Executive', 'UI/UX Designer', 'Staff Nurse', 'Pharmacist'];
+const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9+#.&/]+/g, ' ').trim();
+const cap = t => t.trim().replace(/\s+/g, ' ').replace(/(^|\s)[a-z]/g, m => m.toUpperCase());
+function hl(text, q) {   // the typed part in green
+  q = norm(q); const i = q ? text.toLowerCase().indexOf(q) : -1;
+  return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+}
+function jobOptions(raw) {
+  const q = norm(raw);
+  if (!q) {
+    const mine = S ? [...new Set([...(S.titles || []), ...(S.also || [])])].slice(0, 8) : [], out = [];
+    if (mine.length) out.push({ grp: S.fromCV ? 'From your CV' : 'Suggested' }, ...mine.map(v => ({ v })));
+    return [...out, { grp: 'Popular jobs' }, ...POPULAR_JOBS.filter(t => !mine.includes(t)).map(v => ({ v }))];
+  }
+  const hits = [];
+  for (const t of TITLES) {
+    const tl = t.title.toLowerCase(); let sc = 0, via = '';
+    if (tl.startsWith(q)) sc = 5; else if (tl.split(/[\s/]+/).some(w => w.startsWith(q))) sc = 4; else if (tl.includes(q)) sc = 3;
+    else { const syn = t.syn.find(x => x.startsWith(q) || x.split(' ').some(w => w.startsWith(q))); if (syn) { sc = 2; via = syn; } }
+    if (sc) hits.push({ v: t.title, sc, hint: via ? 'for “' + via + '”' : '' });
+  }
+  hits.sort((a, b) => b.sc - a.sc || a.v.length - b.v.length);
+  const out = hits.slice(0, 9);
+  if (!out.some(o => o.v.toLowerCase() === q)) out.push({ v: tidyJob(raw), free: true, label: 'Search “' + raw.trim() + '”' });
+  return out;
+}
+function placeOptions(raw) {
+  const q = norm(raw), remote = { v: 'Remote', hint: 'Work from home' };
+  if (!q) {
+    const out = [];
+    if (S && S.city) out.push({ grp: 'From your CV' }, { v: S.city });
+    return [...out, { grp: 'Work from home' }, remote, { grp: 'Cities' }, ...CITIES.filter(c => !S || c.name !== S.city).map(c => ({ v: c.name }))];
+  }
+  const out = ['remote', 'work from home', 'wfh', 'home'].some(w => w.startsWith(q)) ? [remote] : [], hits = [];
+  for (const c of CITIES) {
+    const nm = c.name.toLowerCase(); let sc = 0, hint = '';
+    if (nm.startsWith(q)) sc = 3;
+    else { const w = c.words.find(x => x.startsWith(q) || x.split(' ').some(y => y.startsWith(q))); if (w) { sc = 2; hint = cap(w) + ' is in ' + c.name; } }
+    if (sc) hits.push({ v: c.name, sc, hint });
+  }
+  hits.sort((a, b) => b.sc - a.sc);
+  out.push(...hits.slice(0, 8));
+  if (q.length >= 2 && !out.some(o => o.v.toLowerCase() === q)) out.push({ v: cap(raw), free: true, label: 'Search in “' + raw.trim() + '”' });
+  return out;
+}
+function combo(wrap, input, list, getOptions, onPick) {
+  let opts = [], active = -1;
+  const close = () => { list.hidden = true; wrap.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+  function draw() {
+    opts = getOptions(input.value);
+    if (!opts.some(o => !o.grp)) return close();
+    list.innerHTML = opts.map((o, i) => o.grp ? `<li class="grp" role="presentation">${esc(o.grp)}</li>`
+      : `<li role="option" id="${list.id}-${i}" data-i="${i}" class="${o.free ? 'free' : ''}${i === active ? ' on' : ''}" aria-selected="${i === active}">${o.free ? esc(o.label) : hl(o.v, input.value)}${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</li>`).join('');
+    list.hidden = false; wrap.classList.add('open'); input.setAttribute('aria-expanded', 'true');
+  }
+  function move(d) {
+    const idx = opts.map((o, i) => (o.grp ? -1 : i)).filter(i => i >= 0); if (!idx.length) return;
+    let k = idx.indexOf(active); k = k < 0 ? (d > 0 ? 0 : idx.length - 1) : (k + d + idx.length) % idx.length; active = idx[k]; draw();
+    const el = document.getElementById(list.id + '-' + active); if (el) { el.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', el.id); }
+  }
+  function pick(i) { const o = opts[i]; if (!o || o.grp) return; input.value = o.v; close(); onPick(o.v); }
+  input.addEventListener('focus', () => { active = -1; draw(); });
+  input.addEventListener('input', () => { active = -1; draw(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) draw(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter' && !list.hidden && active >= 0) { e.preventDefault(); pick(active); }
+    else if (e.key === 'Escape') close();
+  });
+  input.addEventListener('blur', () => setTimeout(() => { if (!wrap.contains(document.activeElement)) close(); }, 200));
+  for (const ev of ['pointerdown', 'mousedown']) { list.addEventListener(ev, e => e.preventDefault()); wrap.querySelector('.drop').addEventListener(ev, e => e.preventDefault()); }   // keep the box focused so the tap lands
+  list.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) pick(+li.dataset.i); });
+  wrap.querySelector('.drop').addEventListener('click', () => { if (!list.hidden) return close(); if (document.activeElement === input) draw(); else input.focus(); });
+  document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) close(); });
+  return { close };
+}
+const jobCombo = combo($('cJob'), $('fJob'), $('lJob'), jobOptions, v => { if ($('fPlace').value.trim()) runFilter(v, $('fPlace').value); else $('fPlace').focus(); });
+const placeCombo = combo($('cPlace'), $('fPlace'), $('lPlace'), placeOptions, v => { $('fPlace').blur(); runFilter($('fJob').value, v); });
 function showMsg(m) { $('startMsg').textContent = m; $('startMsg').hidden = !m; }
 let tt; function toast(m) { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 2200); }
 

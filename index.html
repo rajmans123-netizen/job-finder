@@ -66,9 +66,23 @@ h1 { margin: 22px 0 8px; font: 800 33px/1.06 'Sora', sans-serif; letter-spacing:
 .warn { color: var(--amb) !important; font-weight: 700 !important; }
 /* filter */
 .filter { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 6px; margin-top: 12px; }
-.filter input { min-width: 0; height: 46px; border: 0; border-radius: 11px; background: #F2F7F4; padding: 0 12px; font-size: 16px; outline: none; }
+.filter input { width: 100%; min-width: 0; height: 46px; border: 0; border-radius: 11px; background: #F2F7F4; padding: 0 36px 0 12px; font-size: 16px; outline: none; }
 .filter input:focus { box-shadow: inset 0 0 0 2px var(--go); background: #fff; }
-.filter button { height: 46px; border: 0; border-radius: 11px; background: var(--go); color: #fff; font-weight: 800; padding: 0 16px; }
+.filter .go { height: 46px; border: 0; border-radius: 11px; background: var(--go); color: #fff; font-weight: 800; padding: 0 16px; }
+/* the job and city dropdowns */
+.combo { position: relative; min-width: 0; }
+.combo .drop { position: absolute; right: 3px; top: 3px; width: 34px; height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--soft); display: flex; align-items: center; justify-content: center; padding: 0; }
+.combo .drop svg { width: 16px; height: 16px; transition: transform .15s; }
+.combo.open .drop svg { transform: rotate(180deg); }
+.list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 230px; margin: 0; padding: 6px; list-style: none; background: #fff; border-radius: 14px; box-shadow: 0 14px 36px rgba(14,26,22,.2), 0 0 0 1px var(--line); max-height: 290px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#cPlace .list { left: auto; right: 0; }
+.list li { padding: 11px 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; line-height: 1.25; }
+.list li small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--soft); }
+.list li.on { background: var(--gobg); }
+.list li mark { background: none; color: var(--go); }
+.list li.grp { padding: 8px 12px 4px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--soft); cursor: default; }
+.list li.free { color: var(--go); }
+@media (hover: hover) { .list li:not(.grp):hover { background: #F2F7F4; } }
 .ideas { display: flex; gap: 6px; overflow-x: auto; margin: 8px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; }
 .ideas::-webkit-scrollbar { display: none; }
 .ideas .chip { flex: none; background: transparent; }
@@ -92,7 +106,7 @@ h1 { margin: 22px 0 8px; font: 800 33px/1.06 'Sora', sans-serif; letter-spacing:
 .foot { margin-top: 28px; text-align: center; font-size: 13px; color: var(--soft); line-height: 1.6; }
 .foot a { color: var(--go); font-weight: 700; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); z-index: 9; max-width: 90vw; }
-@media (max-width: 400px) { h1 { font-size: 30px; } .filter { grid-template-columns: 1fr auto; } .filter input:first-child { grid-column: 1 / -1; } .site { font-size: 13.5px; } }
+@media (max-width: 400px) { h1 { font-size: 30px; } .filter { grid-template-columns: 1fr auto; } #cJob { grid-column: 1 / -1; } #cPlace .list { left: 0; right: auto; } .site { font-size: 13.5px; } }
 @media (max-width: 330px) { .sites { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
@@ -119,10 +133,9 @@ h1 { margin: 22px 0 8px; font: 800 33px/1.06 'Sora', sans-serif; letter-spacing:
     <div class="card" id="cv"></div>
 
     <form class="filter" id="filter">
-      <input id="fJob" list="jobList" placeholder="Other job?" autocomplete="off" enterkeyhint="next" aria-label="Job you want">
-      <input id="fPlace" list="placeList" placeholder="City or Remote" autocomplete="off" enterkeyhint="search" aria-label="City, town or Remote">
-      <button type="submit">Search</button>
-      <datalist id="jobList"></datalist><datalist id="placeList"></datalist>
+      <div class="combo" id="cJob"><input id="fJob" placeholder="Other job?" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-label="Job you want" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lJob"><button type="button" class="drop" tabindex="-1" aria-label="Show jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="list" id="lJob" role="listbox" hidden></ul></div>
+      <div class="combo" id="cPlace"><input id="fPlace" placeholder="City or Remote" autocomplete="off" autocapitalize="words" enterkeyhint="search" aria-label="City, town or Remote" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lPlace"><button type="button" class="drop" tabindex="-1" aria-label="Show cities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="list" id="lPlace" role="listbox" hidden></ul></div>
+      <button type="submit" class="go">Search</button>
     </form>
     <div class="ideas" id="ideas"></div>
 
